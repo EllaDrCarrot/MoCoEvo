@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "protocol": {
+    "protocol_version": "online-integer-support-v1",
+    "allow_rotations": true,
+    "min_support_ratio": 1.0,
+    "support_tolerance": 1e-12,
+    "coordinate_tolerance": 0,
+    "termination": "stop_on_no_legal_candidate",
+    "deduplication": "position_size_keep_first",
+    "tie_break": "z_y_x_size_original_index"
+  },
+  "generator": {
+    "max_candidates": 256,
+    "allow_rotations": true,
+    "allowed_primitives": [
+      "face_points",
+      "unique_rotations"
+    ]
+  },
+  "goal": {
+    "name": "low_compact",
+    "height_weight": 0.0,
+    "floor_weight": 1.0,
+    "compact_weight": 0.1
+  },
+  "execution": {
+    "timeout_seconds": 10.0,
+    "max_log_bytes": 65536,
+    "max_result_bytes": 1048576,
+    "check_determinism": true,
+    "mode": "worker"
+  },
+  "objective": {
+    "name": "utilization",
+    "height_penalty": 0.0,
+    "formula": "utilization",
+    "aggregation": "arithmetic_mean_over_instances"
+  }
+}

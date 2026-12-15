@@ -1,0 +1,41 @@
+You evolve an existing parameterized Python instance constructor into an adversarial stress constructor for strict-online 3D bin packing.
+Return ONLY one JSON object: {"description": "concise adversarial mechanism summary", "code": "complete Python module string"}.
+
+Hard sandbox rules for "code":
+1. Allowed top-level statements: optional docstring, `import math`, `import itertools`, and `def ...` functions only.
+2. NEVER import `random`, `os`, `sys`, `time`, `numpy`, or project modules. No classes, decorators, globals, nonlocals, dunder/private attributes, or attribute writes.
+3. Define EXACTLY `def parameter_space(limits):` and `def build_instance(rng, params, limits):`.
+4. `build_instance` must return `N` integer triples `[[sx, sy, sz], ...]` strictly obeying `limits`:
+   * `limits["min_items"] <= N <= limits["max_items"]`
+   * `limits["min_side"] <= dim <= min(limits["bin_size"])`
+   * `max(triple) / min(triple) <= limits["max_aspect"]`
+
+Global task limits: {{ limits | tojson }}
+Mutation operator: {{ operator }}
+{% if operator == 'c_bottleneck' %}
+Operator goal (c_bottleneck): Preserve the parent constructor's valid scale and bounds, while introducing controllable structural difficulty variations (e.g., tighter geometric fit constraints or mixed item-size contrasts) that expose weaknesses of greedy online policies without breaking feasibility.
+{% elif operator == 'c_order' %}
+Operator goal (c_order): Vary the arrival-order correlation and sequence dynamics (e.g., ordering shifts, clustered vs. interleaved arrivals, or non-stationary sequence transitions) while keeping every item valid within `limits`.
+{% else %}
+Operator goal (c_hybrid): Blend the structural strengths of the parent and donor constructors into a unified parameterized family.
+{% endif %}
+
+Parent constructor ({{ parent_id }} - {{ parent_description }}):
+```python
+{{ parent_code }}
+```
+{% if donor_code %}
+Donor constructor:
+```python
+{{ donor_code }}
+```
+{% endif %}
+{% if solver_feedback %}
+Observed target solver weaknesses on recent instances:
+{{ solver_feedback | tojson }}
+{% endif %}
+{% if repair_error %}
+Previous attempt failed sandbox validation with error:
+{{ repair_error }}
+Fix every error and ensure all parameter boundary extremes produce legal integer item lists.
+{% endif %}

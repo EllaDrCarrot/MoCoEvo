@@ -1,0 +1,11 @@
+{
+  "id": "packing_3d",
+  "name": "在线三维装箱",
+  "modules": [
+    {"role": "generator", "entrypoint": "generate_candidates", "arguments": ["state", "item", "config"]},
+    {"role": "scorer", "entrypoint": "score_candidates", "arguments": ["state", "item", "candidates", "goal"]}
+  ],
+  "environment": "llm_ahd_3dbpp.environment.OnlineEnvironment",
+  "evaluator": "llm_ahd_3dbpp.evaluation.evaluate_pool",
+  "adapter": "llm_ahd_3dbpp.problems.packing:PackingProblem"
+}

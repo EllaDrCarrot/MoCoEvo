@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "policies": [
+    {
+      "id": "mocoevo_gpt",
+      "name": "MoCoEvo Champion (GPT-6.2-Sol)",
+      "short_name": "MoCoEvo (GPT)",
+      "category": "MoCoEvo",
+      "backbone": "GPT-6.2-Sol",
+      "val560": 0.8046,
+      "badge": "Best Overall",
+      "generator_path": "policies/mocoevo_gpt/generator.py",
+      "scorer_path": "policies/mocoevo_gpt/scorer.py",
+      "program_ids": {
+        "generator": "763ea53a1d4c6cc94c23298c1206d3e1bc77ead42b36e823cf4a5b7055968e36",
+        "scorer": "c9cb4ba482639a674d762f2c7e3a2032414bf28d68dd7c8563eb5b996c40637d"
+      },
+      "pair_id": "4bb557ede4718a706f50d37d1cd00c7867d3709e258325ce975c85243fa2c9b9"
+    },
+    {
+      "id": "mocoevo_ds_s12",
+      "name": "MoCoEvo Stage 1+2 VCR (DeepSeek)",
+      "short_name": "MoCoEvo S1+2 (DS)",
+      "category": "MoCoEvo",
+      "backbone": "DeepSeek-4.1-flash",
+      "val560": 0.76256,
+      "badge": "VCR Champion",
+      "generator_path": "policies/mocoevo_ds_s12/generator.py",
+      "scorer_path": "policies/mocoevo_ds_s12/scorer.py",
+      "program_ids": {
+        "generator": "afcfb5aa75b2a054d9870b6e23871a479b7d7c1fda77ae4a98ebc63662b86049",
+        "scorer": "6717556fd6eb0ba7ca00ef145b38076bf843041c4e6ad76b27716b9daef4d2e8"
+      },
+      "pair_id": "4c3b2cb5e45c590fd55d39508c3fc1ebbcf15c7a68722e67ad4550713a1d3924"
+    },
+    {
+      "id": "default",
+      "name": "MoCoEvo Deployed Prototype (DeepSeek S1+2)",
+      "short_name": "MoCoEvo Prototype",
+      "category": "MoCoEvo",
+      "backbone": "DeepSeek-4.1-flash",
+      "val560": 0.75471,
+      "badge": "Verified Default",
+      "generator_path": "policy/generator.py",
+      "scorer_path": "policy/scorer.py",
+      "program_ids": {
+        "generator": "afcfb5aa75b2a054d9870b6e23871a479b7d7c1fda77ae4a98ebc63662b86049",
+        "scorer": "927acf4faa18a9abba835b409c064c9db10e6fb66b3b2f94830c587a9cd14071"
+      },
+      "pair_id": "609a08d621e7a1eee26ed4d1f90b13f4a151288e5418582e6730b09413a69942"
+    },
+    {
+      "id": "mocoevo_ds_s1",
+      "name": "MoCoEvo Stage 1 (DeepSeek)",
+      "short_name": "MoCoEvo S1 (DS)",
+      "category": "MoCoEvo",
+      "backbone": "DeepSeek-4.1-flash",
+      "val560": 0.75362,
+      "badge": "Stage-1 Root",
+      "generator_path": "policies/mocoevo_ds_s1/generator.py",
+      "scorer_path": "policies/mocoevo_ds_s1/scorer.py",
+      "program_ids": {
+        "generator": "afcfb5aa75b2a054d9870b6e23871a479b7d7c1fda77ae4a98ebc63662b86049",
+        "scorer": "45f82efb5285db656139c7bbf3d81f0424383dc4d83414539a4cceced4e4a383"
+      },
+      "pair_id": "1107db94d4655e5998c4ebb42c4a55f6f07b6f9dc1470d562543ff79320b4ce6"
+    },
+    {
+      "id": "meoh_gpt",
+      "name": "MEoH Single-Module (GPT-6.2-Sol)",
+      "short_name": "MEoH (GPT)",
+      "category": "Single-Module LLM",
+      "backbone": "GPT-6.2-Sol",
+      "val560": 0.74929,
+      "badge": "Best Baseline",
+      "generator_path": "policies/meoh_gpt/generator.py",
+      "scorer_path": "policies/meoh_gpt/scorer.py",
+      "program_ids": {
+        "generator": "0f3d37f77d8da7e490d41b999a689048cf6fe14c845b1d12db5f7ac18827952c",
+        "scorer": "16ada214950f23b8046567bf8d701fa07da45b0e4094d535b9c44afa9ee17d24"
+      },
+      "pair_id": "2aa24726cd9d79534793d8e5089d02e6a25fb2bc8c47af38c09dbc249987193a"
+    },
+    {
+      "id": "eoh_deepseek",
+      "name": "EoH Single-Module (DeepSeek)",
+      "short_name": "EoH (DS)",
+      "category": "Single-Module LLM",
+      "backbone": "DeepSeek-4.1-flash",
+      "val560": 0.72748,
+      "badge": "DS Baseline",
+      "generator_path": "policies/eoh_deepseek/generator.py",
+      "scorer_path": "policies/eoh_deepseek/scorer.py",
+      "program_ids": {
+        "generator": "0f3d37f77d8da7e490d41b999a689048cf6fe14c845b1d12db5f7ac18827952c",
+        "scorer": "fa7d528ca9fdfd25a740777a03f6f5318e3eca1a18b1471acfdeb88ce5a577e3"
+      },
+      "pair_id": "c00ede6cc9a18b834ba9be1d2c36ebd145873a8e65a5224eba0c406e712d0151"
+    },
+    {
+      "id": "heightmap_contact",
+      "name": "Heightmap-Contact (Classical OR)",
+      "short_name": "Heightmap-Contact",
+      "category": "Classical OR",
+      "backbone": "Hand-Crafted",
+      "val560": 0.67705,
+      "badge": "Best OR",
+      "generator_path": "policies/heightmap_contact/generator.py",
+      "scorer_path": "policies/heightmap_contact/scorer.py",
+      "program_ids": {
+        "generator": "6c8a06ee00888f1105d51c7c9df49da1cb3ea59b18f557aaa78d0f81855fbb14",
+        "scorer": "ba6c16b2d43a7b8f13dd4ff1714695f7a916f9bb0a6400c71ea8886d10caed4b"
+      },
+      "pair_id": "b3139e22ada22284714f4f8721c41209da8ec073fa041b55131d80dd5e6f6a89"
+    },
+    {
+      "id": "ems_bestfit",
+      "name": "EMS-BestFit (Classical OR)",
+      "short_name": "EMS-BestFit",
+      "category": "Classical OR",
+      "backbone": "Hand-Crafted",
+      "val560": 0.6543,
+      "badge": "OR Baseline",
+      "generator_path": "policies/ems_bestfit/generator.py",
+      "scorer_path": "policies/ems_bestfit/scorer.py",
+      "program_ids": {
+        "generator": "0f3d37f77d8da7e490d41b999a689048cf6fe14c845b1d12db5f7ac18827952c",
+        "scorer": "999a8fd1f13bd41e3d000ef1eff86fae51ba678d8d0a327e40c212a66d920f59"
+      },
+      "pair_id": "552f39b604708567973b322c9ccf093bef3686b6df77f28fb740ef195b900694"
+    }
+  ]
+}

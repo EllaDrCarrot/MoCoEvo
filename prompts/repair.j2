@@ -1,0 +1,10 @@
+Repair the {{ role }} module.
+
+Failure stage: {{ stage }}
+Error code: {{ error_code }}
+Error details: {{ error_message }}
+
+Fix response format, Python syntax, forbidden constructs/imports and entrypoint violations.
+Remove unused imports; use only permitted imports and constructs.
+Preserve the heuristic intent and review the entire module against the original requirements.
+Return the complete corrected Python module inside a single ```python ... ``` block, not a patch.

@@ -1,0 +1,100 @@
+Background
+{% if initial_generation %}
+Initial heuristic synthesis: design a clean, executable module directly from the task contract and interface. Return a complete original module.
+{% if diversity_note %}
+Initialization diversity requirement: {{ diversity_note }}
+{% endif %}
+{% endif %}
+{% if peer_code %}
+The other module already has this implementation. Coordinate your output with its actual behavior:
+```python
+{{ peer_code }}
+```
+{% endif %}
+Single container, strictly sequential arrivals. G proposes placements; the trusted framework validates them;
+S ranks only valid candidates; the trusted framework chooses and commits. Only past placements and the current item are visible.
+
+Formalization
+C_t = G(state, item, config); a_t = argmax_(c in Valid(C_t)) S(state, item, candidates, goal)[index(c)].
+The full sequence and remaining item count are unavailable. Maximize the final episode objective:
+{{ objective.formula }} (height_penalty={{ objective.height_penalty }}).
+Volume utilization is packed volume divided by the fixed container volume. Current item volume is identical across placements.
+Height and compactness may be useful ranking features; they are not additional evaluation objectives when height_penalty=0.
+GoalConfig always contains height_weight, floor_weight, compact_weight; read attributes directly (e.g., hw = goal.height_weight; never use getattr or fallback accessors). Using these weights for ranking is optional.
+
+Input Schema
+All geometric coordinates and dimensions use integer grid units. Origin is the bin's lower-left-back corner;
+x=width, y=depth, z=vertical. No automatic gravity drop: position is the final lower corner.
+Frozen dataclasses from llm_ahd_3dbpp.domain:
+Item(item_id: int, size: tuple[int,int,int]);
+PlacedItem(item_id: int, position: tuple[int,int,int], oriented_size: tuple[int,int,int]);
+PlacementCandidate(position: tuple[int,int,int], oriented_size: tuple[int,int,int], source: str='generated');
+StateView(bin_size: tuple[int,int,int], placed_items: tuple[PlacedItem,...], step_index: int, current_height: int);
+GeneratorConfig(max_candidates: int, allow_rotations: bool, allowed_primitives: tuple[str,...]);
+GoalConfig(name: str, height_weight: float, floor_weight: float, compact_weight: float).
+Scorer input candidates is list[PlacementCandidate] containing only verified candidates.
+
+Output Schema
+Exact entrypoint: def {{ signature }}:
+Type annotations are optional; argument names, order, and no defaults are mandatory.
+{% if role == "generator" %}
+Return list[PlacementCandidate], at most {{ generator.max_candidates }}.
+The return cap does not limit enumeration cost: deduplicate coordinate axes before Cartesian products,
+and position/size keys before expensive geometry checks. Bound attempted grid proposals deterministically
+using config.max_candidates; preserve the existing useful candidates within that work budget.
+The external verifier acts as the final safety boundary AFTER the {{ generator.max_candidates }}-candidate cap, so invalid or duplicate proposals waste candidate slots and crowd out legal placements.
+Strongly prefer pre-filtering extra proposals with the permitted helpers (`is_within_bounds`, `overlaps`, and `support_ratio >= {{ protocol.min_support_ratio }}`) and deduplicating `(position, oriented_size)` before appending, while keeping per-step runtime fast.
+Dimensions must be positive integer tuples. An empty list is permitted.
+{% else %}
+Return list[float] with one finite real score per candidate in original order.
+Larger scores are better. Do not mutate or reorder candidates.
+{% endif %}
+
+Allowed Primitives
+Imports: {{ allowed_imports | tojson }}
+Only math and itertools support direct module imports (for example, import math).
+For project helpers/types, use explicit from-imports, for example:
+from llm_ahd_3dbpp.domain import PlacementCandidate
+from llm_ahd_3dbpp.heuristics.primitives import face_points, unique_rotations
+from llm_ahd_3dbpp.geometry import is_within_bounds, overlaps, support_ratio, rectangle_union_area
+from llm_ahd_3dbpp.heuristics.pct_ems import ems_candidates, empty_maximal_spaces, supported_ems_candidates
+Do not write import llm_ahd_3dbpp.domain or import llm_ahd_3dbpp.heuristics.primitives.
+Omit unused imports. Wildcard and relative imports are forbidden.
+Exact primitive signatures (do not invent overloads):
+- is_within_bounds(candidate, bin_size) -> bool: takes a PlacementCandidate and a size triple (NOT position, oriented_size, bin_size).
+- overlaps(candidate, placed_item) -> bool: takes two placement-like objects.
+- support_ratio(candidate, placed_items) -> float: returns same-height bottom support area / bottom area (1.0 when z == 0).
+- rectangle_union_area(rectangles) -> int: takes iterable of (x0, y0, x1, y1) tuples and returns their union area.
+- face_points(state) -> tuple[tuple[int,int,int], ...]: returns position triples, not PlacementCandidate objects.
+- unique_rotations(item: Item, allow_rotations: bool=True) -> tuple[tuple[int,int,int], ...]: expects the Item object, NOT item.size.
+- ems_candidates(state, item, allow_rotations=True) -> list[PlacementCandidate]: returns PlacementCandidate objects.
+- supported_ems_candidates(state, item, allow_rotations=True) -> list[PlacementCandidate]: returns PlacementCandidate objects prefiltered for full same-height bottom support.
+- empty_maximal_spaces(state) -> tuple[tuple[int,int,int,int,int,int], ...]: returns cached immutable 3D empty maximal spaces (x0, y0, z0, x1, y1, z1) for state.
+Private attributes, reflection, global/nonlocal state, classes and decorators are forbidden.
+Top level contains imports, function definitions and optional docstrings only; helper defaults must be literals.
+Builtins: abs all any bool dict enumerate filter float int isinstance len list map max min next range reversed
+round set sorted str sum tuple zip print Exception ValueError TypeError RuntimeError ZeroDivisionError.
+
+Hard Constraints
+No I/O except bounded print logs; no files, network, randomness, subprocesses, dynamic imports or eval/exec.
+Do not mutate any inputs. The same inputs must produce identical outputs.
+Protocol (single source): {{ protocol | tojson }}
+Generator configuration: {{ generator | tojson }}
+Goal configuration: {{ goal | tojson }}
+No valid proposal terminates the episode. Equal scores use z,y,x,oriented_size,original_index ascending.
+
+Resource Budget
+Execution settings: {{ execution | tojson }}
+{% if execution.get("mode", "subprocess") == "inprocess" %}
+Debug runs in the current process, without enforced execution timeout.
+{% else %}
+Wall timeout includes Python startup, loading and both calls when check_determinism=true.
+{% endif %}
+max_log_bytes applies separately to stdout/stderr. max_result_bytes limits serialized worker output.
+No hard CPU/memory limit is provided. Do not launch parallel work.
+
+Output Format (write a brief 2-4 sentence `Thought:` followed by one complete ```python ... ``` block implementing `def {{ signature }}:`)
+```python
+def {{ signature }}:
+    ...
+```

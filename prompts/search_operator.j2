@@ -1,0 +1,49 @@
+Search operator: {{ search_operator.operator }}.
+{% if search_operator.action_decision is defined %}
+Action rationale: {{ search_operator.action_decision.reason }}
+{% endif %}
+{% if search_operator.local_refinement is defined and search_operator.local_refinement.enabled %}
+Stage-2 local refinement: make one compact conditional correction. This overrides broad redesign or diversification instructions. Learn a general geometric condition from repair and recovery evidence, not instance IDs, item indices, or exact example signatures.
+{% if role == "scorer" %}
+Your returned score_candidates function is a LOCAL REPAIR PREFERENCE, not a replacement global scorer. Return an all-zero vector outside a clearly stated general geometric trigger; return preferences inside that trigger. The framework retains the fixed starting scorer below, keeps high-confidence decisions unchanged, and applies your preferences only among candidates whose backbone-score deficit is at most {{ search_operator.local_refinement.radius }} times its score range. Rank the provided better action above the old action when both are in this local region. Do not reproduce the backbone or tune its global weights. State/item/candidate geometry may be used; no future items or example identity may be used. Do not copy a framework wrapper into your answer.
+{% if search_operator.anchor_scorer_code is defined %}
+Fixed scoring backbone (read-only context; it is applied automatically):
+```python
+{{ search_operator.anchor_scorer_code }}
+```
+{% endif %}
+{% else %}
+Preserve the original legal proposal foundation and add only a small deduplicated, feasible extension within the candidate cap.
+{% endif %}
+{% elif search_operator.operator == "m1" %}
+Redesign the parent module's core geometric/algorithmic mechanism (not just tiny constant tweaks) to substantially lift both mean utilization and worst-10% CVaR_10%, while keeping interfaces and other modules fixed.
+{% elif search_operator.operator in ["m2", "parameter_tune"] %}
+Retain the main mechanism and refine key scoring terms, thresholds, or resource-allocation rules to reduce worst-10% tail failures.
+{% elif search_operator.operator == "e" %}
+Compare the parent against the reference module(s) below: diagnose which geometric mechanism explains the stronger mean/CVaR_10% performance, and synthesize a clean, substantively stronger new version combining their best ideas.
+{% elif search_operator.operator == "s1" %}
+Synthesize a cleaner, stronger mechanism from the evolution between the reference ancestor(s) and the parent; prune ineffective complexity and amplify high-impact geometric features.
+{% elif search_operator.operator == "simplify" %}
+Remove ineffective or redundant operations while retaining useful decisions.
+{% elif search_operator.operator in ["crossover", "reflective_crossover"] %}
+Combine useful mechanisms from parent and donor; retain the fixed peer modules.
+{% elif search_operator.operator == "diversify" %}
+Propose a materially different geometric mechanism consistent with the task contract.
+{% else %}
+Make a substantive, evidence-informed change to the target module.
+{% endif %}
+{% if search_operator.donor_code is defined %}
+Donor {{ search_operator.donor }} (Mean={{ search_operator.donor_metrics.mean_objective }}, CVaR10={{ search_operator.donor_metrics.cvar10 }}):
+```python
+{{ search_operator.donor_code }}
+```
+{% endif %}
+{% if search_operator.reference_programs is defined %}
+Reference module versions (measured with their own peers):
+{% for ref in search_operator.reference_programs %}
+Node {{ ref.node }} (Mean={{ ref.metrics.mean_objective }}, CVaR10={{ ref.metrics.cvar10 }}, truncated={{ ref.truncated }}):
+```python
+{{ ref.code }}
+```
+{% endfor %}
+{% endif %}

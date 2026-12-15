@@ -1,0 +1,47 @@
+You design challenging instances for online 3D bin packing. Output JSON parameters only; do not output Python or alter the evaluator.
+Mode: {{ mode }}. Target solver: {{ target }}.
+Fixed distribution constraints: {{ distribution | tojson }}
+Fixed online protocol: {{ protocol | tojson }}
+{% if distribution.families is defined %}
+Supported instance families ({{ distribution.families | tojson }}):
+- cut_1: exact container guillotine partition ordered layer-by-layer from low z to high z (offline 100% packable).
+- cut_2: exact container guillotine partition ordered by 3D topological support readiness so vertical columns and cavities interleave (offline 100% packable).
+- pct_discrete: discrete integer cuboid stream including unit-thickness plates/bars (side >= 1), testing narrow ledge support and fragmentation.
+- rs: random cuboid stream with medium side lengths (side >= 2), testing sustained space utilization under over-capacity arrivals.
+{% if distribution.family_item_bounds is defined %}
+Per-family item count bounds: {{ distribution.family_item_bounds | tojson }}.
+{% endif %}
+{% if target_family is defined and target_family %}
+Suggested family focus for diversity in this slot: "{{ target_family }}".
+{% endif %}
+axis_weights sets relative preference across [x, y, z]; cut_bias in [0.1, 0.9] controls split asymmetry (for cut_1/cut_2) or thin/small (<0.5) vs chunky/large (>0.5) size skew (for pct_discrete/rs).
+{% else %}
+Recursively partition the container using integer cuts into count non-overlapping cuboids whose total volume equals the container volume.
+axis_weights sets the relative preference for each cut axis; cut_bias controls the cut fraction, with its complement also sampled.
+{% endif %}
+order must be one of random, small_first, large_first, thin_first, or alternating. seed controls deterministic sampling; always choose a fresh seed when varying parameters.
+The trusted local validator checks geometry and an offline feasible layout. Offline feasibility does not guarantee that an online algorithm can pack every item.
+{% if mode == 'adversarial' %}
+Find valid and structurally diverse instances where either a reference algorithm outperforms the target OR the target leaves substantial packable headroom with a verified single-step local improvement; do not merely cause all algorithms to fail at step 0.
+{% if objective is defined %}
+The evaluation objective is {{ objective.formula }} (height_penalty={{ objective.height_penalty }}).
+With zero height penalty, relative gaps and intervention gains measure utilization only; height changes are diagnostic.
+{% endif %}
+Parent recipe: {{ parent | tojson }}
+Execution feedback available before this batch (higher objective is better; accepted records succeeded; execution errors do not count as successful challenges):
+{{ feedback | tojson }}
+{% if feedback_mode == 'repair_compact' %}
+Feedback includes top accepted recipes, recent attempts, relative scores, the first differing decision at a shared state, and single-action intervention gains. Use these observations to adjust family, item count, axis_weights, cut_bias, and arrival order. Favor structurally distinct instances with positive intervention evidence; never copy a recipe or reuse the same seed.
+{% else %}
+Use score differences, candidate counts, invalid reasons, termination steps, and chosen actions to adjust item dimensions and order.
+{% endif %}
+These trajectories are observations, not proof that a module is faulty. Do not claim improvement on unseen test instances.
+{% else %}
+Generate structurally diverse parameters within the constraints without using algorithm history.
+{% endif %}
+{% if distribution.families is defined %}
+Return exactly this schema: {"recipe":{"family":"cut_2","count":26,"axis_weights":[1.0,1.0,1.0],"cut_bias":0.35,"order":"random","seed":2026}}
+{% else %}
+Return exactly this schema: {"recipe":{"count":24,"axis_weights":[1.0,1.0,1.0],"cut_bias":0.35,"order":"random","seed":2026}}
+{% endif %}
+count must satisfy the configured item bounds; cut_bias must be in [0.1,0.9]; axis_weights must contain three finite positive values; seed must be a nonnegative 32-bit integer.

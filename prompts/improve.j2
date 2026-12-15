@@ -1,0 +1,37 @@
+Improve only the {{ role }} module of the existing solver. Keep all other modules fixed and obey the task contract and output format.
+
+{% if search_operator %}{% include "search_operator.j2" %}{% endif %}
+
+Measured development diagnostic summary (not independent test data):
+{{ diagnostic_card }}
+{% if feedback.objective is defined %}
+Outer objective: {{ feedback.objective.formula }} (height_penalty={{ feedback.objective.height_penalty }}). Target BOTH higher Mean utilization AND higher worst-10% CVaR_10%.
+{% endif %}
+{% if task_guidance %}
+Task guidance: {{ task_guidance }}
+{% endif %}
+{% if search_operator and search_operator.local_refinement is defined and search_operator.local_refinement.enabled %}
+Design discipline: make a small, generalizable state-conditioned correction. For a scorer repair, return a compact module (preferably under90 lines) whose scores are all zero unless its geometric trigger is active; the framework automatically applies the frozen backbone and local trust region. For a generator edit, preserve the parent's proven proposal foundation; existing code may legitimately exceed the usual line-count guideline. Use recovery examples to keep effective ordinary packing decisions unchanged. Return the complete editable module without any framework wrapper.
+{% elif role == "generator" %}
+Design discipline: keep code clean and fast (<120 lines); preserve the parent's proven high-coverage legal candidate foundation before adding compact extra anchors, pre-filter extra proposals with permitted geometry checks (`is_within_bounds`, `overlaps`, `support_ratio`) so candidate slots are not wasted on illegal/duplicate placements, and avoid slow brute-force nested loops.
+{% else %}
+Design discipline: keep code clean, modular, and fast (<160 lines, single O(|candidates|*|placed|) pass); design a cohesive spatial scoring principle that maximizes both final volume utilization and worst-10% tail reliability (CVaR_10%), and put continuous weights in `def default_params(): return {...}`. When diagnostic counterexamples report `offered_by_G=True` with a `better` legal action outperforming `chosen`, prioritize generalizable spatial features that rank `better` above `chosen` without hurting overall Mean or CVaR_10%.
+{% endif %}
+
+Parent {{ role }} module:
+```python
+{{ parent_code }}
+```
+Fixed peer module (context only):
+```python
+{{ peer_code }}
+```
+{% if draft_code and peer_review %}
+First draft:
+```python
+{{ draft_code }}
+```
+Peer review: {{ peer_review }}
+Revise where the review gives concrete, testable reasons; respect the task contract and selected search action.
+{% endif %}
+Do not hard-code development examples. First write a brief 2-4 sentence `Thought:` diagnosing the parent's main weakness and your proposed change, then return the complete revised Python module in a single ```python ... ``` block (not a diff or patch).

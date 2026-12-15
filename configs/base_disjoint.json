@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "seed": 0,
+  "protocol": {
+    "allow_rotations": true,
+    "min_support_ratio": 1.0
+  },
+  "generator": {
+    "max_candidates": 256
+  },
+  "goal": {
+    "name": "low_compact",
+    "height_weight": 0.0,
+    "floor_weight": 1.0,
+    "compact_weight": 0.1
+  },
+  "execution": {
+    "timeout_seconds": 10.0,
+    "max_log_bytes": 65536,
+    "max_result_bytes": 1048576,
+    "check_determinism": true,
+    "mode": "worker"
+  },
+  "agent": {
+    "max_repairs": 2
+  },
+  "data": {
+    "dev": "../data/splits/disjoint_800/development/instances/online3d-public-v2-cut_2-1280.json",
+    "eval": "../data/splits/disjoint_800/validation/instances/online3d-public-v2-rs-0168.json",
+    "dev_manifest": "../data/splits/disjoint_800/development/manifest.json",
+    "eval_manifest": "../data/splits/disjoint_800/validation/manifest.json"
+  },
+  "runs_dir": "../runs",
+  "provider": {
+    "config_file": "llm.local.ini"
+  }
+}

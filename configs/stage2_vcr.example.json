@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "task_config": "base_disjoint.json",
+  "base_config": "base_disjoint.json",
+  "llm_config": "llm.local.ini",
+  "runs_dir": "../runs_stage2",
+  "mode": "adversarial",
+  "constructor_mode": "synthesized",
+  "archive_selection": "pareto",
+  "behavioral_profiling": {
+    "enabled": true,
+    "max_cases": 48
+  },
+  "constructor_synthesis": {
+    "unlabeled_dev_manifest": "../data/splits/disjoint_800/development/train_base_manifest.json",
+    "n_clusters": "auto",
+    "k_min": 2,
+    "k_max": 8,
+    "refine_rounds": 2,
+    "adversarial_mutations": "auto",
+    "max_repairs": 2,
+    "max_cluster_distance": 0.95
+  },
+  "seed": 20261,
+  "batches": 10,
+  "batch_size": 8,
+  "distribution": {
+    "bin_size": [
+      10,
+      10,
+      10
+    ],
+    "min_items": 14,
+    "max_items": 150,
+    "min_side": 1,
+    "max_box_side": 8,
+    "max_aspect": 8
+  },
+  "target": "stage1_elite",
+  "solvers": [
+    {
+      "name": "stage1_elite",
+      "generator": "../consumer_terminal/policies/mocoevo_ds_s1/generator.py",
+      "scorer": "../consumer_terminal/policies/mocoevo_ds_s1/scorer.py"
+    },
+    {
+      "name": "or_heightmap_contact",
+      "generator": "../llm_ahd_3dbpp/heuristics/heightmap_generator.py",
+      "scorer": "../llm_ahd_3dbpp/heuristics/heightmap_contact_scorer.py"
+    },
+    {
+      "name": "or_ems_bestfit",
+      "generator": "../llm_ahd_3dbpp/heuristics/pct_ems_generator.py",
+      "scorer": "../llm_ahd_3dbpp/heuristics/ems_bestfit_scorer.py"
+    }
+  ],
+  "height_penalty": 0.0,
+  "min_gap": 0.025,
+  "min_spread": 0.02,
+  "quality_weights": {
+    "gap": 1.0,
+    "spread": 0.25,
+    "novelty": 0.1
+  },
+  "archive_capacity": 16,
+  "descriptor_bins": 4,
+  "confirm_accepted": false,
+  "feedback_mode": "repair_compact",
+  "repair_probe": {
+    "enabled": true,
+    "require_gain": true,
+    "min_gain": 0.015,
+    "multi_suffix": {
+      "enabled": true,
+      "k_suffixes": 5,
+      "min_mean_gain": 0.01,
+      "max_tail_drop": 0.015,
+      "max_flip_rate": 0.35,
+      "require_robust": true
+    }
+  },
+  "self_challenge": {
+    "enabled": true,
+    "min_headroom": 0.12,
+    "max_steps": 3,
+    "probe_candidates": 512,
+    "min_gain": 0.025
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "disjoint800_verified_count": 800,
+  "disjoint800_overlap": 0,
+  "cases": [
+    {
+      "instance_id": "online3d-public-v2-pct_discrete-0445",
+      "family": "pct_discrete",
+      "label": "PCT-Discrete #0445 (Unseen · High-Contrast Showcase)",
+      "summary": "HM 25.7% | EoH/MEoH 55.1% | MoCoEvo S1+2 81.4% | MoCoEvo GPT 92.2%",
+      "path": "unseen_cases/online3d-public-v2-pct_discrete-0445.json",
+      "unseen_non800": true
+    },
+    {
+      "instance_id": "online3d-public-v2-cut_2-1723",
+      "family": "cut_2",
+      "label": "Cut-2 #1723 (Unseen · Multi-Tier Progression)",
+      "summary": "HM 32.7% | EoH/MEoH 59.8% | MoCoEvo S1 79.9% | MoCoEvo S1+2 & GPT 84.7%",
+      "path": "unseen_cases/online3d-public-v2-cut_2-1723.json",
+      "unseen_non800": true
+    },
+    {
+      "instance_id": "online3d-public-v2-rs-1017",
+      "family": "rs",
+      "label": "RS #1017 (Unseen · Random Sequential Gap)",
+      "summary": "HM 48.2% | EoH/MEoH 48.2% | MoCoEvo S1+2 & GPT 84.1%",
+      "path": "unseen_cases/online3d-public-v2-rs-1017.json",
+      "unseen_non800": true
+    },
+    {
+      "instance_id": "online3d-public-v2-cut_1-1172",
+      "family": "cut_1",
+      "label": "Cut-1 #1172 (Unseen · 100% Perfect Packing)",
+      "summary": "HM/EoH 80.0% | MoCoEvo S1 74.0% -> S1+2 96.0% | MoCoEvo GPT 100.0%",
+      "path": "unseen_cases/online3d-public-v2-cut_1-1172.json",
+      "unseen_non800": true
+    },
+    {
+      "instance_id": "online3d-public-v2-cut_1-0081",
+      "family": "cut_1",
+      "label": "Cut-1 #0081 (Unseen · VCR & Coevolution Gain)",
+      "summary": "EoH/MEoH 68.4% | HM 74.8% | MoCoEvo S1 80.8% -> S1+2 90.0%",
+      "path": "unseen_cases/online3d-public-v2-cut_1-0081.json",
+      "unseen_non800": true
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "base_config": "base_disjoint.json",
+  "development_cases": [
+    "../data/splits/disjoint_800/development/instances/online3d-public-v2-cut_2-1280.json",
+    "../data/splits/disjoint_800/development/instances/online3d-public-v2-pct_discrete-2386.json",
+    "../data/splits/disjoint_800/development/instances/online3d-public-v2-pct_discrete-0537.json",
+    "../data/splits/disjoint_800/development/instances/online3d-public-v2-cut_1-0881.json",
+    "../data/splits/disjoint_800/development/instances/online3d-public-v2-cut_1-1867.json",
+    "../data/splits/disjoint_800/development/instances/online3d-public-v2-cut_1-0689.json",
+    "../data/splits/disjoint_800/development/instances/online3d-public-v2-cut_2-2044.json",
+    "../data/splits/disjoint_800/development/instances/online3d-public-v2-rs-0391.json"
+  ],
+  "roles": [
+    "generator",
+    "scorer"
+  ],
+  "regression_tolerance": 0.0,
+  "search": {
+    "strategy": "pareto_coevolution",
+    "iterations": 2,
+    "max_depth": 8,
+    "seed": 2026,
+    "max_feedback_chars": 12000,
+    "operator_context_chars": 9500,
+    "max_reference_programs": 2,
+    "peer_code_chars": 8500,
+    "reflection_chars": 1500,
+    "dependency_weight": 0.35,
+    "role_warmup_visits": 2,
+    "role_bandit_gamma": 0.88,
+    "role_ucb_c": 0.28,
+    "max_role_starve_gap": 4,
+    "replay_guidance": {
+      "enabled": true,
+      "max_cases": 2,
+      "fraction": 0.5,
+      "min_effect": 0.01
+    },
+    "action_coverage": false,
+    "module_pool": {
+      "enabled": true
+    },
+    "action_policy": "contextual",
+    "llm_trace_cases": 3,
+    "llm_steps_per_case": 2,
+    "action_exploration": 0.1,
+    "failure_gain_penalty": 0.05,
+    "initial_combinations": 2,
+    "seed_first_combination": "pct_ems",
+    "retention_max_cluster_drop": 0.03,
+    "seed_generator_all_initials": true,
+    "pre_eval_dedup": {
+      "enabled": true,
+      "probe_cases": 0
+    }
+  },
+  "critic": {
+    "feedback_mode": "rl",
+    "value_method": "td_lambda",
+    "gamma": 1.0,
+    "trace_lambda": 0.95,
+    "train_iterations": 30,
+    "height_penalty": 0.0,
+    "ridge": 0.01,
+    "top_steps": 3,
+    "candidate_examples": 2,
+    "probe_candidates": 512,
+    "probe_kind": "supported_ems_bridge",
+    "step_selection": "gae",
+    "candidate_q": true,
+    "value_gate": "baseline",
+    "cross_fit_folds": 4
+  },
+  "collaboration": {
+    "enabled": true,
+    "mode": "adaptive",
+    "max_reviews": 4,
+    "improvement_threshold": 0.005,
+    "regression_threshold": 0.08,
+    "rescue_drop_threshold": 0.025
+  },
+  "retention_cases": [
+    "../data/splits/disjoint_800/development/instances/online3d-public-v2-cut_1-2020.json",
+    "../data/splits/disjoint_800/development/instances/online3d-public-v2-pct_discrete-0290.json",
+    "../data/splits/disjoint_800/development/instances/online3d-public-v2-cut_2-1603.json",
+    "../data/splits/disjoint_800/development/instances/online3d-public-v2-cut_2-0439.json",
+    "../data/splits/disjoint_800/development/instances/online3d-public-v2-rs-0547.json",
+    "../data/splits/disjoint_800/development/instances/online3d-public-v2-cut_2-1084.json",
+    "../data/splits/disjoint_800/development/instances/online3d-public-v2-cut_2-1770.json",
+    "../data/splits/disjoint_800/development/instances/online3d-public-v2-cut_1-1643.json"
+  ],
+  "v4c": {
+    "archive_mode": "pareto",
+    "include_latency": false,
+    "parent_mean_floor_gap": 0.04,
+    "cvar_alpha": 0.1,
+    "latency_cap_ms": 500.0,
+    "multifidelity": {
+      "enabled": true,
+      "fast_cases": 4,
+      "confidence_z": 1.65,
+      "min_full_evals": 4
+    },
+    "multi_suffix": {
+      "enabled": true,
+      "k_suffixes": 3,
+      "max_cases": 2,
+      "tail_alpha": 0.25,
+      "epistasis_threshold": 0.25,
+      "max_flip_rate": 0.4
+    },
+    "bilevel_cmaes": {
+      "enabled": true,
+      "on_generator_edit": true,
+      "on_high_epistasis": true,
+      "on_pareto_scorer_edit": true,
+      "scorer_near_front_gap": 0.012,
+      "cmaes_interval": 4,
+      "max_cmaes_calls": 1,
+      "proxy_cases": 4,
+      "val_cases": 4,
+      "popsize": 4,
+      "max_iters": 1,
+      "sigma0": 0.22,
+      "trust_bound": 1.0,
+      "l2_reg": 0.002,
+      "cvar_lambda": 0.3,
+      "latency_lambda": 0.0,
+      "min_improvement": 0.002,
+      "max_params": 12
+    }
+  }
+}

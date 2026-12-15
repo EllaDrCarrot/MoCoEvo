@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Local LLM credentials (never commit API keys)
+configs/llm.local.ini
+configs/llm.*.local.ini
+*.local.ini
+.env
+
+# Generated experiment runs and artifacts
+runs/
+runs_stage2/
+consumer_terminal/artifacts/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

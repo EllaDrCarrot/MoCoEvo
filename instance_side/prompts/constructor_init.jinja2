@@ -1,0 +1,54 @@
+You synthesize a deterministic, parameterized Python instance constructor for strict-online 3D bin packing.
+Do NOT output Markdown prose outside JSON. Return one JSON object: {"description": "concise mechanism summary", "code": "complete Python module string"}.
+
+Hard sandbox rules for "code":
+1. Allowed top-level statements: optional docstring, `import math`, `import itertools`, and `def ...` functions only.
+2. NEVER import `random`, `os`, `sys`, `time`, `numpy`, or project modules. Do NOT define classes, decorators, globals, nonlocals, or dunder/private attributes. Do NOT mutate object attributes.
+3. Define EXACTLY these two required entrypoints (helper functions with literal defaults are allowed):
+   - `def parameter_space(limits):`
+     Returns a dict of 3 to 6 controllable parameters. Each entry must use one of:
+     * `{"type": "int", "min": lo, "max": hi, "default": d}`
+     * `{"type": "float", "min": lo, "max": hi, "default": d}`
+     * `{"type": "choice", "choices": ["opt1", "opt2"], "default": "opt1"}`
+     * `{"type": "vec3", "min": lo, "max": hi, "default": [x, y, z]}`
+     Parameter names must be valid Python identifiers and must not be `"seed"` or `"constructor_id"`.
+   - `def build_instance(rng, params, limits):`
+     Uses ONLY the injected `rng` object (`rng.random()`, `rng.uniform(a, b)`, `rng.randint(a, b)`, `rng.randrange(...)`, `rng.choice(seq)`, `rng.choices(pop, weights=..., k=...)`, `rng.sample(pop, k)`, `rng.shuffle(lst)`, `rng.gauss(mu, sigma)`).
+     Must return a list of `N` integer size triples `[[sx, sy, sz], ...]` satisfying ALL global limits:
+     * `limits["min_items"] <= N <= limits["max_items"]`
+     * Every dimension is a Python `int` with `limits["min_side"] <= dim <= min(limits["bin_size"])`
+     * `max(triple) / min(triple) <= limits["max_aspect"]`
+
+Global task limits: {{ limits | tojson }}
+
+{% if mode == 'zero_shot' %}
+No development corpus is provided. Design structural diversity index {{ slot_index }} covering distinct item-size regimes and arrival-order patterns within the global limits.
+{% else %}
+Target unlabeled development cluster ({{ cluster.cluster_id }}, weight={{ cluster.weight }}):
+- Observed item count bounds in cluster: {{ cluster.item_count_bounds | tojson }}
+- Observed side length bounds: {{ cluster.side_bounds | tojson }}
+- Empirical side length distribution: {{ cluster.side_distribution | tojson }}
+- Feature quantiles (p10 / p50 / p90 / mean / std): {{ cluster.features | tojson }}
+- Anonymized sequence excerpts: {{ cluster.anonymous_snippets | tojson }}
+
+Infer the latent generative mechanism directly from the unlabeled feature quantiles, item-count bounds, empirical side distribution, and anonymized sequence excerpts above (feature names are auto-discovered and vary by task):
+- Do NOT assume any named benchmark family or hard-coded split template. Instead, match the observed item-count range, total volume/load concentration or spread, empirical side-length support, aspect-ratio distribution, and arrival-order statistics directly from the data summary.
+- When generating items via recursive partitioning or structured decomposition, ensure intermediate pieces are subdivided until all output items satisfy leaf side and aspect-ratio bounds rather than discarding valid intermediate splits prematurely.
+- When sampling from discrete empirical distributions, preserve the observed volume load and shape spread naturally instead of uniformly shrinking dimensions to `min_side`.
+{% endif %}
+
+{% if mode == 'mimic_refine' and previous_code %}
+Previous constructor code:
+```python
+{{ previous_code }}
+```
+Measured distributional discrepancy against target cluster (lower normalized_error is better):
+{{ distance_report | tojson }}
+Refine `parameter_space` defaults/ranges and `build_instance` generative/ordering logic to reduce the largest feature discrepancies while preserving 100% sandbox validity across all parameter combinations (`bound_min`, `bound_max`, and random samples).
+{% endif %}
+
+{% if repair_error %}
+Your previous code failed sandbox validation with error:
+{{ repair_error }}
+Fix all syntax, signature, import, type, or geometric bound violations and return the corrected JSON `{"description": "...", "code": "..."}`.
+{% endif %}

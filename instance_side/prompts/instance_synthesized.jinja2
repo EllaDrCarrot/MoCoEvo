@@ -1,0 +1,26 @@
+You design challenging instances for online 3D bin packing using a synthesized constructor pool. Output JSON parameters only; do not output Python or alter the evaluator.
+Mode: {{ mode }}. Target solver: {{ target }}.
+Fixed distribution constraints: {{ distribution | tojson }}
+Fixed online protocol: {{ protocol | tojson }}
+
+Available synthesized constructors:
+{{ constructors_summary | tojson }}
+{% if target_constructor_id is defined and target_constructor_id %}
+Suggested constructor focus for diversity in this slot: "{{ target_constructor_id }}".
+{% endif %}
+
+{% if mode == 'adversarial' %}
+Find valid and structurally diverse instances where either a reference algorithm outperforms the target OR the target leaves substantial packable headroom with a verified single-step local improvement; do not cause step-0 failure.
+{% if objective is defined %}
+The evaluation objective is {{ objective.formula }} (height_penalty={{ objective.height_penalty }}).
+{% endif %}
+Parent recipe: {{ parent | tojson }}
+Execution feedback available before this batch (accepted records succeeded; negative or zero gaps failed):
+{{ feedback | tojson }}
+Adjust `constructor_id`, `params` within that constructor's declared `parameter_space`, and choose a fresh `seed` (0 to 2^32 - 1). Never copy a previous recipe verbatim.
+{% else %}
+Sample structurally diverse parameters within the selected constructor's `parameter_space` without using algorithm history.
+{% endif %}
+
+Return exactly this JSON schema:
+{"recipe": {"constructor_id": "{{ default_constructor_id }}", "params": {{ default_params | tojson }}, "seed": 2026}}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "dataset_version": "public800-clean-v2-disjoint",
+  "seed": 20261202,
+  "sources": [
+    "D:\\bin_packing\\mythesiscode\\data\\derived\\online3d-public-v2\\cut_1\\manifest.json",
+    "D:\\bin_packing\\mythesiscode\\data\\derived\\online3d-public-v2\\cut_2\\manifest.json",
+    "D:\\bin_packing\\mythesiscode\\data\\derived\\online3d-public-v2\\pct_discrete\\manifest.json",
+    "D:\\bin_packing\\mythesiscode\\data\\derived\\online3d-public-v2\\rs\\manifest.json"
+  ],
+  "source_total_available": 9300,
+  "deduped_within_source": 0,
+  "excluded_external_fingerprints": 800,
+  "exclude_fingerprint_sources": [
+    "D:\\bin_packing\\mythesiscode\\data\\splits\\public800_random_240_560_20261121"
+  ],
+  "selected_total": 800,
+  "per_stratum_limit": 200,
+  "holdout_strata": [],
+  "dev_ratio": 0.3,
+  "validation_ratio": 0.7,
+  "development_count": 240,
+  "validation_count": 560,
+  "ood_holdout_count": 0,
+  "stratified": true,
+  "selection_bias_note": "Pure uniform/stratified random sampling from source manifests; zero solver-performance pre-screening.",
+  "development_by_stratum": {
+    "cut_1": 60,
+    "cut_2": 60,
+    "pct_discrete": 60,
+    "rs": 60
+  },
+  "validation_by_stratum": {
+    "cut_1": 140,
+    "cut_2": 140,
+    "pct_discrete": 140,
+    "rs": 140
+  },
+  "ood_holdout_by_stratum": {},
+  "development_manifest": "development/manifest.json",
+  "validation_manifest": "validation/manifest.json",
+  "ood_holdout_manifest": null,
+  "inner_development_split": {
+    "enabled": true,
+    "train_ratio": 0.4,
+    "retention_ratio": 0.6,
+    "train_base_count": 96,
+    "retention_count": 144,
+    "train_base_manifest": "development/train_base_manifest.json",
+    "retention_manifest": "development/retention_manifest.json",
+    "train_base_by_stratum": {
+      "cut_1": 24,
+      "cut_2": 24,
+      "pct_discrete": 24,
+      "rs": 24
+    },
+    "retention_by_stratum": {
+      "cut_1": 36,
+      "cut_2": 36,
+      "pct_discrete": 36,
+      "rs": 36
+    }
+  },
+  "search_config": null
+}

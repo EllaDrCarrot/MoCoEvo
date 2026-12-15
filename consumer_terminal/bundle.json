@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "algorithm": "Upgraded Two-Stage Coevolution (Stage 1 seed 2028 + S2-M4 024_scorer, val560=0.75471)",
+  "selection": "First four cases of each family in dev96 train_base_manifest.json order; no score-based selection; no retention144/val560.",
+  "source_manifest": "data/splits/disjoint_800/development/train_base_manifest.json",
+  "program_ids": {
+    "generator": "afcfb5aa75b2a054d9870b6e23871a479b7d7c1fda77ae4a98ebc63662b86049",
+    "scorer": "927acf4faa18a9abba835b409c064c9db10e6fb66b3b2f94830c587a9cd14071"
+  },
+  "cases": [
+    {
+      "instance_id": "online3d-public-v2-cut_2-1280",
+      "family": "cut_2",
+      "path": "examples/online3d-public-v2-cut_2-1280.json",
+      "source_path": "data/splits/public800_clean_v2_disjoint_ratio30_70/development/instances/online3d-public-v2-cut_2-1280.json"
+    },
+    {
+      "instance_id": "online3d-public-v2-pct_discrete-2386",
+      "family": "pct_discrete",
+      "path": "examples/online3d-public-v2-pct_discrete-2386.json",
+      "source_path": "data/splits/public800_clean_v2_disjoint_ratio30_70/development/instances/online3d-public-v2-pct_discrete-2386.json"
+    },
+    {
+      "instance_id": "online3d-public-v2-pct_discrete-0537",
+      "family": "pct_discrete",
+      "path": "examples/online3d-public-v2-pct_discrete-0537.json",
+      "source_path": "data/splits/public800_clean_v2_disjoint_ratio30_70/development/instances/online3d-public-v2-pct_discrete-0537.json"
+    },
+    {
+      "instance_id": "online3d-public-v2-cut_1-0881",
+      "family": "cut_1",
+      "path": "examples/online3d-public-v2-cut_1-0881.json",
+      "source_path": "data/splits/public800_clean_v2_disjoint_ratio30_70/development/instances/online3d-public-v2-cut_1-0881.json"
+    },
+    {
+      "instance_id": "online3d-public-v2-cut_1-1867",
+      "family": "cut_1",
+      "path": "examples/online3d-public-v2-cut_1-1867.json",
+      "source_path": "data/splits/public800_clean_v2_disjoint_ratio30_70/development/instances/online3d-public-v2-cut_1-1867.json"
+    },
+    {
+      "instance_id": "online3d-public-v2-cut_1-0689",
+      "family": "cut_1",
+      "path": "examples/online3d-public-v2-cut_1-0689.json",
+      "source_path": "data/splits/public800_clean_v2_disjoint_ratio30_70/development/instances/online3d-public-v2-cut_1-0689.json"
+    },
+    {
+      "instance_id": "online3d-public-v2-cut_2-2044",
+      "family": "cut_2",
+      "path": "examples/online3d-public-v2-cut_2-2044.json",
+      "source_path": "data/splits/public800_clean_v2_disjoint_ratio30_70/development/instances/online3d-public-v2-cut_2-2044.json"
+    },
+    {
+      "instance_id": "online3d-public-v2-rs-0391",
+      "family": "rs",
+      "path": "examples/online3d-public-v2-rs-0391.json",
+      "source_path": "data/splits/public800_clean_v2_disjoint_ratio30_70/development/instances/online3d-public-v2-rs-0391.json"
+    },
+    {
+      "instance_id": "online3d-public-v2-rs-1301",
+      "family": "rs",
+      "path": "examples/online3d-public-v2-rs-1301.json",
+      "source_path": "data/splits/public800_clean_v2_disjoint_ratio30_70/development/instances/online3d-public-v2-rs-1301.json"
+    },
+    {
+      "instance_id": "online3d-public-v2-cut_2-0357",
+      "family": "cut_2",
+      "path": "examples/online3d-public-v2-cut_2-0357.json",
+      "source_path": "data/splits/public800_clean_v2_disjoint_ratio30_70/development/instances/online3d-public-v2-cut_2-0357.json"
+    },
+    {
+      "instance_id": "online3d-public-v2-cut_1-1550",
+      "family": "cut_1",
+      "path": "examples/online3d-public-v2-cut_1-1550.json",
+      "source_path": "data/splits/public800_clean_v2_disjoint_ratio30_70/development/instances/online3d-public-v2-cut_1-1550.json"
+    },
+    {
+      "instance_id": "online3d-public-v2-rs-0777",
+      "family": "rs",
+      "path": "examples/online3d-public-v2-rs-0777.json",
+      "source_path": "data/splits/public800_clean_v2_disjoint_ratio30_70/development/instances/online3d-public-v2-rs-0777.json"
+    },
+    {
+      "instance_id": "online3d-public-v2-rs-0122",
+      "family": "rs",
+      "path": "examples/online3d-public-v2-rs-0122.json",
+      "source_path": "data/splits/public800_clean_v2_disjoint_ratio30_70/development/instances/online3d-public-v2-rs-0122.json"
+    },
+    {
+      "instance_id": "online3d-public-v2-cut_2-1637",
+      "family": "cut_2",
+      "path": "examples/online3d-public-v2-cut_2-1637.json",
+      "source_path": "data/splits/public800_clean_v2_disjoint_ratio30_70/development/instances/online3d-public-v2-cut_2-1637.json"
+    },
+    {
+      "instance_id": "online3d-public-v2-pct_discrete-1700",
+      "family": "pct_discrete",
+      "path": "examples/online3d-public-v2-pct_discrete-1700.json",
+      "source_path": "data/splits/public800_clean_v2_disjoint_ratio30_70/development/instances/online3d-public-v2-pct_discrete-1700.json"
+    },
+    {
+      "instance_id": "online3d-public-v2-pct_discrete-0366",
+      "family": "pct_discrete",
+      "path": "examples/online3d-public-v2-pct_discrete-0366.json",
+      "source_path": "data/splits/public800_clean_v2_disjoint_ratio30_70/development/instances/online3d-public-v2-pct_discrete-0366.json"
+    }
+  ]
+}

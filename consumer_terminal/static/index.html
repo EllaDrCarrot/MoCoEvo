@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MoCoEvo Local 3D Packing Assistant · Offline Consumer Terminal</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230f766e' d='m16 2 13 7v14l-13 7L3 23V9z'/%3E%3Cpath fill='%2314b8a6' d='m16 2 13 7-13 7L3 9z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="24" height="24">
+          <path fill="#ffffff" fill-opacity="0.95" d="M16 3 28 9.5 16 16 4 9.5Z"/>
+          <path fill="#99f6e4" fill-opacity="0.92" d="M4 9.5 16 16v13L4 22.5Z"/>
+          <path fill="#5eead4" fill-opacity="0.72" d="M28 9.5 16 16v13l12-6.5Z"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>MoCoEvo Local 3D Packing Assistant</strong>
+        <span>OFFLINE CONSUMER DESKTOP TERMINAL &middot; MODULAR (G*, S*) ENGINE</span>
+      </div>
+    </div>
+    <div class="topbar-badges">
+      <span class="badge badge-emerald"><span class="pulse-dot"></span>Offline &middot; Zero-LLM &middot; Pure Python</span>
+      <span class="badge badge-navy">100% Support Validator &middot; 0% Invalid</span>
+      <a id="check-link" href="/api/check" target="_blank" rel="noopener" class="badge badge-link">Checking Parity&hellip;</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="workspace">
+      <!-- LEFT PANEL: Policy & Instance Config + Live Local Comparison -->
+      <aside class="card sidebar-left">
+        <div class="card-head">
+          <span class="step-tag">01</span>
+          <h2>Policy &amp; Item Stream</h2>
+        </div>
+
+        <div class="field-group">
+          <label for="policy-select">Frozen Local Policy <span class="mono">(G*, S*)</span></label>
+          <select id="policy-select" disabled></select>
+          <div class="policy-meta" id="policy-meta">
+            <span class="meta-chip" id="policy-category">Loading&hellip;</span>
+            <span class="meta-chip meta-score" id="policy-val560">Val560: &mdash;</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="case-select">Online Packing Stream</label>
+          <select id="case-select" disabled aria-describedby="case-description"></select>
+          <p class="field-hint" id="case-description">Strict online arrival (zero lookahead). Includes verified unseen non-800 hard cases.</p>
+        </div>
+
+        <div class="action-stack">
+          <button id="start" class="btn btn-primary" disabled>Start Session</button>
+          <button id="compare-btn" class="btn btn-outline" disabled>Compare Local Policies</button>
+        </div>
+
+        <div class="divider-line"></div>
+
+        <div class="specs-block">
+          <h3>Execution Protocol</h3>
+          <dl class="kv-grid">
+            <div><dt>Container</dt><dd class="mono">10 &times; 10 &times; 10</dd></div>
+            <div><dt>Arrival Mode</dt><dd>Strict Online</dd></div>
+            <div><dt>Rotations</dt><dd>6-Way Ortho</dd></div>
+            <div><dt>Base Support</dt><dd class="text-emerald">100% Enforced</dd></div>
+            <div><dt>Runtime API</dt><dd class="text-emerald">0 LLM Calls</dd></div>
+            <div><dt>Sandbox</dt><dd>AST-Verified</dd></div>
+          </dl>
+        </div>
+
+        <div class="divider-line"></div>
+
+        <div class="compare-block" id="compare-block">
+          <div class="subhead-row">
+            <h3>Same-Instance Comparison</h3>
+            <span id="compare-status" class="mini-tag">On Demand</span>
+          </div>
+          <div id="compare-bars" class="compare-bars">
+            <p class="empty-mini">Click &ldquo;Compare Local Policies&rdquo; to benchmark Classical OR, EoH, and MoCoEvo locally on this stream.</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER PANEL: Interactive 3D Bin Viewport + KPIs + Playback -->
+      <section class="card viewport-card" aria-label="3D Container Viewport">
+        <div class="viewport-header">
+          <div class="viewport-title">
+            <div class="title-row">
+              <h1 id="scene-title">Ready to Pack</h1>
+              <span id="stream-badge" class="pill pill-unseen">UNSEEN NON-800</span>
+            </div>
+            <p id="scene-subtitle" class="scene-sub">Select a frozen local policy and item stream, then step or auto-pack offline.</p>
+          </div>
+          <span id="phase" class="pill pill-phase">Standby</span>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-box kpi-primary">
+            <span class="kpi-label">Space Utilization</span>
+            <strong id="utilization">0.00<small>%</small></strong>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">Packed Items</span>
+            <strong id="placed">0<small>items</small></strong>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">Local Decision (G+S)</span>
+            <strong id="decision-kpi">&mdash;<small>ms</small></strong>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">Legal Candidates |C<sub>t</sub>|</span>
+            <strong id="legal-kpi">&mdash;<small>valid</small></strong>
+          </div>
+        </div>
+
+        <div class="scene-stage" id="scene-stage">
+          <div class="camera-toolbar" aria-label="3D Camera Controls">
+            <button type="button" class="cam-btn active" data-cam="iso">Iso</button>
+            <button type="button" class="cam-btn" data-cam="side">Side</button>
+            <button type="button" class="cam-btn" data-cam="top">Top</button>
+            <button type="button" class="cam-btn" id="ghost-toggle" title="Toggle legal candidate wireframes">Ghosts: Off</button>
+          </div>
+          <svg id="scene" viewBox="0 0 720 490" role="img" aria-label="Interactive 3D bin packing visualization"></svg>
+          <div class="scene-overlay-foot">
+            <div class="legend-items">
+              <span><i class="swatch swatch-latest"></i>Latest Placement</span>
+              <span><i class="swatch swatch-packed"></i>Packed Items</span>
+              <span><i class="swatch swatch-ghost"></i>Top-K Legal Candidates</span>
+            </div>
+            <span class="drag-hint">Drag canvas to orbit 3D view &middot; Origin (0,0,0) back-left-bottom</span>
+          </div>
+        </div>
+
+        <div class="playback-bar">
+          <div class="transport-controls">
+            <button id="step-first" class="btn btn-icon" title="Jump to initial state" disabled>&#x23EE;</button>
+            <button id="step-back" class="btn btn-icon" title="Inspect previous step" disabled>&#x25C0;</button>
+            <button id="next" class="btn btn-primary btn-step" disabled>Place Next Item &rarr;</button>
+            <button id="auto" class="btn btn-secondary" disabled>Auto Play</button>
+            <button id="pause" class="btn btn-secondary" disabled>Pause</button>
+            <button id="run-end" class="btn btn-secondary" disabled>Finish All &#x23ED;</button>
+          </div>
+          <div class="scrubber-row">
+            <span class="scrubber-label" id="scrubber-label">Step 0 / 0</span>
+            <input type="range" id="scrubber" min="0" max="0" value="0" disabled aria-label="Step replay scrubber">
+            <span class="scrubber-mode" id="scrubber-mode">LIVE</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL: Online Decision Inspector (G* -> S*) -->
+      <aside class="card sidebar-right">
+        <div class="card-head">
+          <span class="step-tag">02</span>
+          <h2>Decision Inspector <span class="mono">(G*&rarr;S*)</span></h2>
+        </div>
+
+        <div class="arrival-card">
+          <div class="arrival-head">
+            <span class="tiny-caps">Current Arriving Item</span>
+            <span id="item-badge" class="tiny-pill">Zero Lookahead</span>
+          </div>
+          <div class="arrival-body">
+            <svg id="item-preview" viewBox="0 0 88 76" width="78" height="68" aria-hidden="true"></svg>
+            <div class="arrival-info">
+              <strong id="item-size">Waiting&hellip;</strong>
+              <span id="item-id">Start session to receive Item #0</span>
+              <span id="item-vol" class="item-vol">Volume: &mdash;</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="message" class="status-banner" role="status" aria-live="polite">
+          Select a policy and stream, then click Start Session.
+        </div>
+
+        <div class="decision-card">
+          <div class="subhead-row">
+            <h3>Committed Placement</h3>
+            <span class="mini-tag mini-emerald" id="support-badge">100% Support</span>
+          </div>
+          <dl class="kv-grid">
+            <div><dt>Position (x, y, z)</dt><dd id="position" class="mono">&mdash;</dd></div>
+            <div><dt>Oriented (w&times;d&times;h)</dt><dd id="orientation" class="mono">&mdash;</dd></div>
+            <div><dt>Raw &rarr; Legal |C<sub>t</sub>|</dt><dd id="candidates" class="mono">&mdash;</dd></div>
+            <div><dt>Step Latency (G / S)</dt><dd id="step-latency" class="mono">&mdash;</dd></div>
+          </dl>
+        </div>
+
+        <div class="ranking-card">
+          <div class="subhead-row">
+            <h3>S* Legal Candidate Ranking</h3>
+            <span class="mini-tag">Top-6 argmax S*</span>
+          </div>
+          <div id="candidate-bars" class="candidate-bars">
+            <p class="empty-mini">Step forward to inspect real-time S* scores over legal candidates.</p>
+          </div>
+        </div>
+
+        <div class="right-footer">
+          <button id="export" class="btn btn-export" disabled>Export Session Replay JSON &darr;</button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- BELOW FOLD: Telemetry & Step Audit Log -->
+    <div class="lower-grid">
+      <section class="card telemetry-card" aria-label="Local Runtime Telemetry">
+        <div class="section-bar">
+          <div>
+            <span class="tiny-caps">Local Runtime Diagnostics &middot; Latest Step</span>
+            <h2>Decoupled Compute vs. UI Telemetry</h2>
+          </div>
+          <a href="/api/measurements" target="_blank" rel="noopener" class="text-link">Raw Measurements JSON &#8599;</a>
+        </div>
+        <dl class="telemetry-grid">
+          <div><dt>Generator G*</dt><dd id="metric-g">&mdash;</dd></div>
+          <div><dt>Scorer S*</dt><dd id="metric-s">&mdash;</dd></div>
+          <div><dt>Full Decision</dt><dd id="metric-decision">&mdash;</dd></div>
+          <div><dt>Local HTTP RTT</dt><dd id="metric-request">&mdash;</dd></div>
+          <div><dt>Sync Render JS</dt><dd id="metric-render">&mdash;</dd></div>
+          <div><dt>UI Paint Proxy</dt><dd id="metric-ui">&mdash;</dd></div>
+        </dl>
+        <div class="pilot-row">
+          <button id="pilot" class="btn btn-outline" disabled>Run 4-Family Dev Latency Pilot</button>
+          <div class="pilot-notes">
+            <span id="pilot-status" role="status">1 case per family (no warmup), using the verified default policy.</span>
+            <span id="memory-status" class="muted-note">Standalone Win32 memory benchmark: run measure_memory.cmd locally.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card history-card" aria-label="Step Audit Log">
+        <div class="section-bar">
+          <div>
+            <span class="tiny-caps">Deterministic Replay Trace</span>
+            <h2>Step-by-Step Decision Audit</h2>
+          </div>
+          <span id="history-count" class="mini-tag">0 decisions</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Item (w&times;d&times;h)</th>
+                <th>Pos (x,y,z)</th>
+                <th>Oriented</th>
+                <th>|C<sub>t</sub>|</th>
+                <th>Time (ms)</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="history">
+              <tr><td colspan="7" class="empty-row">Start a session to record deterministic step decisions.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <span id="source-label">MoCoEvo Local 3D Packing Assistant &middot; Offline Consumer Prototype (Zero-LLM Runtime)</span>
+      <span>100% deterministic local Python worker &middot; Bit-exact parity with research evaluator</span>
+    </footer>
+  </main>
+</body>
+</html>

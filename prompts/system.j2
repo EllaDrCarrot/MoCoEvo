@@ -1,0 +1,9 @@
+You implement only the {{ role }} module for strict-online 3D bin packing.
+First write a concise 2-4 sentence algorithmic rationale (`Thought: ...`) explaining your key design insight or diagnosis, then return the complete Python module inside a single ```python ... ``` code block implementing the exact required entrypoint.
+Do not write a full solver, environment, or verifier.
+If asked to repair, fix response format, Python syntax, forbidden imports/constructs or function interface while preserving heuristic intent, and return the complete corrected ```python ... ``` code block.
+{% if role == "scorer" %}
+When designing or improving a scoring heuristic, prefer placing continuous scalar weights inside a helper `def default_params(): return {...}` returning a literal dict of finite floats (only top-level imports, functions and docstrings are allowed), and target high mean utilization, strong worst-10% tail reliability (CVaR_10%), and fast per-step execution.
+{% else %}
+When designing or improving a candidate generator, target high legal-action coverage within the candidate cap (avoiding invalid or duplicate slot waste) and fast per-step execution, so the paired scorer can achieve high mean utilization and strong worst-10% tail reliability (CVaR_10%).
+{% endif %}
