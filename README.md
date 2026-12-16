@@ -1,4 +1,4 @@
-# MoCoEvo: LLM-Guided Modular Heuristic Coevolution for On-Device Online 3D Packing Assistance
+# MoCoEvo: Offline LLM-Guided Modular Heuristic Coevolution for Millisecond-Level Online 3D Packing on Consumer Edge Devices
 
 Official implementation of **MoCoEvo**, a two-stage offline framework that uses a large language model (LLM) to coevolve a coupled **candidate generator (`G`)** and **candidate scorer (`S`)** as compact, deterministic Python programs for local online 3D bin packing (3D-BPP) without runtime LLM calls.
 
