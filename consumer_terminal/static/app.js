@@ -360,7 +360,7 @@ function drawScene(state, stepRow) {
   ];
   for (const [pt, label, anchor] of axisPts) {
     const q = proj(...pt);
-    svg += `<text x="${q[0].toFixed(1)}" y="${(q[1] + 4).toFixed(1)}" text-anchor="${anchor}" font-size="11" font-weight="700" fill="#475569">${label}</text>`;
+    svg += `<text x="${q[0].toFixed(1)}" y="${(q[1] + 5).toFixed(1)}" text-anchor="${anchor}" font-size="16" font-weight="500" fill="#111827">${label}</text>`;
   }
 
   $('scene').innerHTML = svg;
@@ -390,7 +390,7 @@ function renderCandidateBars(stepRow) {
     return `
       <div class="cand-row ${c.is_selected ? 'cand-win' : ''}">
         <div class="cand-top">
-          <span class="cand-label">${tag}${posStr(c.position)} [${c.oriented_size.join('×')}]</span>
+          <span class="cand-label">${tag}${posStr(c.position)} ${c.oriented_size.join('×')}</span>
           <span class="cand-score">${c.score.toFixed(3)}</span>
         </div>
         <div class="cand-track"><div class="cand-fill" style="width:${norm.toFixed(1)}%"></div></div>
@@ -406,7 +406,7 @@ function renderCompareBars(caseId) {
     container.innerHTML = `<p class="empty-mini">Click &ldquo;Compare Local Policies&rdquo; to benchmark Classical OR, EoH, and MoCoEvo locally on this stream.</p>`;
     return;
   }
-  $('compare-status').textContent = 'Real Local Run';
+  $('compare-status').textContent = 'Local';
   const activePolicy = $('policy-select').value;
   const colorFor = cat => {
     if (cat === 'MoCoEvo') return '#0f766e';
@@ -424,7 +424,7 @@ function renderCompareBars(caseId) {
         </div>
         <div class="cmp-track"><div class="cmp-fill" style="width:${Math.min(100, r.utilization * 100).toFixed(1)}%;background:${colorFor(r.category)}"></div></div>
         <div class="cmp-sub">
-          <span>${r.placed_count} items placed</span>
+          <span>${r.placed_count} items</span>
           <span>${r.avg_step_ms.toFixed(1)} ms/step</span>
         </div>
       </div>`;
@@ -464,7 +464,7 @@ function render() {
   if (session) {
     const numId = session.case_id.split('-').at(-1);
     $('scene-title').textContent = `${famLabel} · #${numId}`;
-    $('scene-subtitle').textContent = `Active Policy: ${session.policy_name}`;
+    $('scene-subtitle').textContent = `Policy: ${session.policy_name}`;
   } else {
     $('scene-title').textContent = 'Ready to Pack';
     $('scene-subtitle').textContent = 'Select a frozen local policy and item stream, then step or auto-pack offline.';
@@ -494,16 +494,16 @@ function render() {
   drawItemPreview(item);
   $('item-size').textContent = item ? vec(item.size) : session?.done ? 'Stream Ended' : 'Waiting…';
   $('item-id').textContent = item
-    ? `Item #${item.item_id} · Next to Place`
+    ? `Item #${item.item_id} (Next)`
     : session?.done
-      ? 'Inspect replay slider or compare policies'
-      : 'Start session to receive Item #0';
+      ? 'Episode finished'
+      : 'Start to receive Item #0';
   if (item && item.size) {
     const ivol = item.size[0] * item.size[1] * item.size[2];
     const bvol = (s?.bin_size || [10, 10, 10]).reduce((a, b) => a * b, 1);
-    $('item-vol').textContent = `Volume: ${ivol} u³ (${((ivol / bvol) * 100).toFixed(1)}% of bin)`;
+    $('item-vol').textContent = `Vol: ${ivol} u³ (${((ivol / bvol) * 100).toFixed(1)}%)`;
   } else {
-    $('item-vol').textContent = 'Volume: —';
+    $('item-vol').textContent = 'Vol: —';
   }
 
   // When episode ended via empty_output, inspect the last placed step for inspector richness
@@ -685,8 +685,8 @@ async function runToEnd(maxSteps = null) {
     } else {
       const sel = session.last_step?.selected;
       setMessage(sel
-        ? `Advanced to step ${session.history.length}: placed Item #${sel.item_id} at ${posStr(sel.position)}.`
-        : `Advanced to step ${session.history.length}.`);
+        ? `Step ${session.history.length}: placed #${sel.item_id} at ${posStr(sel.position)}.`
+        : `Step ${session.history.length}.`);
     }
     return true;
   } catch (e) {
@@ -917,7 +917,7 @@ $('pilot').addEventListener('click', async () => {
       for (const c of info.unseen_cases) {
         const opt = document.createElement('option');
         opt.value = c.instance_id;
-        opt.textContent = c.label || `${FAMILY_LABELS[c.family] || c.family} · ${c.instance_id.split('-').at(-1)}`;
+        opt.textContent = `${FAMILY_LABELS[c.family] || c.family} #${c.instance_id.split('-').at(-1)} (Unseen)`;
         grp.append(opt);
       }
       $('case-select').append(grp);

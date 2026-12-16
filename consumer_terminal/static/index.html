@@ -20,7 +20,6 @@
       </div>
       <div class="brand-text">
         <strong>MoCoEvo Local 3D Packing Assistant</strong>
-        <span>OFFLINE CONSUMER DESKTOP TERMINAL &middot; MODULAR (G*, S*) ENGINE</span>
       </div>
     </div>
     <div class="topbar-badges">
@@ -36,11 +35,11 @@
       <aside class="card sidebar-left">
         <div class="card-head">
           <span class="step-tag">01</span>
-          <h2>Policy &amp; Item Stream</h2>
+          <h2>Policy &amp; Stream</h2>
         </div>
 
         <div class="field-group">
-          <label for="policy-select">Frozen Local Policy <span class="mono">(G*, S*)</span></label>
+          <label for="policy-select">Frozen Policy <span class="mono">(G*, S*)</span></label>
           <select id="policy-select" disabled></select>
           <div class="policy-meta" id="policy-meta">
             <span class="meta-chip" id="policy-category">Loading&hellip;</span>
@@ -49,25 +48,25 @@
         </div>
 
         <div class="field-group">
-          <label for="case-select">Online Packing Stream</label>
+          <label for="case-select">Item Stream</label>
           <select id="case-select" disabled aria-describedby="case-description"></select>
-          <p class="field-hint" id="case-description">Strict online arrival (zero lookahead). Includes verified unseen non-800 hard cases.</p>
+          <p class="field-hint" id="case-description">Strict online arrival (zero lookahead).</p>
         </div>
 
         <div class="action-stack">
-          <button id="start" class="btn btn-primary" disabled>Start Session</button>
-          <button id="compare-btn" class="btn btn-outline" disabled>Compare Local Policies</button>
+          <button id="start" class="btn btn-primary" disabled>Start</button>
+          <button id="compare-btn" class="btn btn-outline" disabled>Compare</button>
         </div>
 
         <div class="divider-line"></div>
 
         <div class="specs-block">
-          <h3>Execution Protocol</h3>
+          <h3>Protocol</h3>
           <dl class="kv-grid">
             <div><dt>Container</dt><dd class="mono">10 &times; 10 &times; 10</dd></div>
-            <div><dt>Arrival Mode</dt><dd>Strict Online</dd></div>
+            <div><dt>Arrival</dt><dd>Strict Online</dd></div>
             <div><dt>Rotations</dt><dd>6-Way Ortho</dd></div>
-            <div><dt>Base Support</dt><dd class="text-emerald">100% Enforced</dd></div>
+            <div><dt>Support</dt><dd class="text-emerald">100% Enforced</dd></div>
             <div><dt>Runtime API</dt><dd class="text-emerald">0 LLM Calls</dd></div>
             <div><dt>Sandbox</dt><dd>AST-Verified</dd></div>
           </dl>
@@ -77,7 +76,7 @@
 
         <div class="compare-block" id="compare-block">
           <div class="subhead-row">
-            <h3>Same-Instance Comparison</h3>
+            <h3>Policy Comparison</h3>
             <span id="compare-status" class="mini-tag">On Demand</span>
           </div>
           <div id="compare-bars" class="compare-bars">
@@ -101,19 +100,19 @@
 
         <div class="kpi-strip">
           <div class="kpi-box kpi-primary">
-            <span class="kpi-label">Space Utilization</span>
+            <span class="kpi-label">Utilization</span>
             <strong id="utilization">0.00<small>%</small></strong>
           </div>
           <div class="kpi-box">
-            <span class="kpi-label">Packed Items</span>
+            <span class="kpi-label">Packed</span>
             <strong id="placed">0<small>items</small></strong>
           </div>
           <div class="kpi-box">
-            <span class="kpi-label">Local Decision (G+S)</span>
+            <span class="kpi-label">Decision (G+S)</span>
             <strong id="decision-kpi">&mdash;<small>ms</small></strong>
           </div>
           <div class="kpi-box">
-            <span class="kpi-label">Legal Candidates |C<sub>t</sub>|</span>
+            <span class="kpi-label">Legal |C<sub>t</sub>|</span>
             <strong id="legal-kpi">&mdash;<small>valid</small></strong>
           </div>
         </div>
@@ -128,11 +127,11 @@
           <svg id="scene" viewBox="0 0 720 490" role="img" aria-label="Interactive 3D bin packing visualization"></svg>
           <div class="scene-overlay-foot">
             <div class="legend-items">
-              <span><i class="swatch swatch-latest"></i>Latest Placement</span>
-              <span><i class="swatch swatch-packed"></i>Packed Items</span>
-              <span><i class="swatch swatch-ghost"></i>Top-K Legal Candidates</span>
+              <span><i class="swatch swatch-latest"></i>Latest</span>
+              <span><i class="swatch swatch-packed"></i>Packed</span>
+              <span><i class="swatch swatch-ghost"></i>Top-K Legal</span>
             </div>
-            <span class="drag-hint">Drag canvas to orbit 3D view &middot; Origin (0,0,0) back-left-bottom</span>
+            <span class="drag-hint">Origin (0,0,0) back-left-bottom</span>
           </div>
         </div>
 
@@ -140,10 +139,10 @@
           <div class="transport-controls">
             <button id="step-first" class="btn btn-icon" title="Jump to initial state" disabled>&#x23EE;</button>
             <button id="step-back" class="btn btn-icon" title="Inspect previous step" disabled>&#x25C0;</button>
-            <button id="next" class="btn btn-primary btn-step" disabled>Place Next Item &rarr;</button>
-            <button id="auto" class="btn btn-secondary" disabled>Auto Play</button>
+            <button id="next" class="btn btn-primary btn-step" disabled>Next Item &rarr;</button>
+            <button id="auto" class="btn btn-secondary" disabled>Auto</button>
             <button id="pause" class="btn btn-secondary" disabled>Pause</button>
-            <button id="run-end" class="btn btn-secondary" disabled>Finish All &#x23ED;</button>
+            <button id="run-end" class="btn btn-secondary" disabled>Finish &#x23ED;</button>
           </div>
           <div class="scrubber-row">
             <span class="scrubber-label" id="scrubber-label">Step 0 / 0</span>
@@ -157,53 +156,53 @@
       <aside class="card sidebar-right">
         <div class="card-head">
           <span class="step-tag">02</span>
-          <h2>Decision Inspector <span class="mono">(G*&rarr;S*)</span></h2>
+          <h2>Inspector <span class="mono">(G*&rarr;S*)</span></h2>
         </div>
 
         <div class="arrival-card">
           <div class="arrival-head">
-            <span class="tiny-caps">Current Arriving Item</span>
+            <span class="tiny-caps">Arriving Item</span>
             <span id="item-badge" class="tiny-pill">Zero Lookahead</span>
           </div>
           <div class="arrival-body">
-            <svg id="item-preview" viewBox="0 0 88 76" width="78" height="68" aria-hidden="true"></svg>
+            <svg id="item-preview" viewBox="0 0 88 76" width="76" height="66" aria-hidden="true"></svg>
             <div class="arrival-info">
               <strong id="item-size">Waiting&hellip;</strong>
-              <span id="item-id">Start session to receive Item #0</span>
-              <span id="item-vol" class="item-vol">Volume: &mdash;</span>
+              <span id="item-id">Start to receive Item #0</span>
+              <span id="item-vol" class="item-vol">Vol: &mdash;</span>
             </div>
           </div>
         </div>
 
         <div id="message" class="status-banner" role="status" aria-live="polite">
-          Select a policy and stream, then click Start Session.
+          Select a policy and stream, then click Start.
         </div>
 
         <div class="decision-card">
           <div class="subhead-row">
-            <h3>Committed Placement</h3>
+            <h3>Placement</h3>
             <span class="mini-tag mini-emerald" id="support-badge">100% Support</span>
           </div>
           <dl class="kv-grid">
             <div><dt>Position (x, y, z)</dt><dd id="position" class="mono">&mdash;</dd></div>
-            <div><dt>Oriented (w&times;d&times;h)</dt><dd id="orientation" class="mono">&mdash;</dd></div>
-            <div><dt>Raw &rarr; Legal |C<sub>t</sub>|</dt><dd id="candidates" class="mono">&mdash;</dd></div>
-            <div><dt>Step Latency (G / S)</dt><dd id="step-latency" class="mono">&mdash;</dd></div>
+            <div><dt>Size (w&times;d&times;h)</dt><dd id="orientation" class="mono">&mdash;</dd></div>
+            <div><dt>Candidates |C<sub>t</sub>|</dt><dd id="candidates" class="mono">&mdash;</dd></div>
+            <div><dt>Latency (G / S)</dt><dd id="step-latency" class="mono">&mdash;</dd></div>
           </dl>
         </div>
 
         <div class="ranking-card">
           <div class="subhead-row">
-            <h3>S* Legal Candidate Ranking</h3>
-            <span class="mini-tag">Top-6 argmax S*</span>
+            <h3>S* Ranking</h3>
+            <span class="mini-tag">Top-6</span>
           </div>
           <div id="candidate-bars" class="candidate-bars">
-            <p class="empty-mini">Step forward to inspect real-time S* scores over legal candidates.</p>
+            <p class="empty-mini">Step forward to inspect S* scores.</p>
           </div>
         </div>
 
         <div class="right-footer">
-          <button id="export" class="btn btn-export" disabled>Export Session Replay JSON &darr;</button>
+          <button id="export" class="btn btn-export" disabled>Export Replay JSON &darr;</button>
         </div>
       </aside>
     </div>
