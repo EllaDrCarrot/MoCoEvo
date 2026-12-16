@@ -9,7 +9,6 @@ from .prompts import build_prompts, build_repair_prompt, build_improvement_promp
 from .provider import parse_response
 
 class ModuleAgent:
-    """两个角色共享生成流程，消息上下文在每次 generate 内独立创建。"""
 
     def __init__(self, role):
         self.role = role

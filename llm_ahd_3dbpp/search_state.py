@@ -13,7 +13,7 @@ from .module_pool import ModulePool
 
 
 class NodeResult(NamedTuple):
-    """已评测的 G/S 与实例结果；具名字段也兼容旧的二元组调用。"""
+
     programs: dict[str, Path]
     cases: list[dict]
 
@@ -23,7 +23,7 @@ class NodeResult(NamedTuple):
 
 
 class SearchArchive:
-    """检查点是恢复依据；summary/tree 是展示文件，programs 是精英导出。"""
+
     def __init__(self, store, problem=None):
         self.store = store
         self.problem = problem
@@ -328,7 +328,7 @@ def probe_fingerprint(cases: list[dict], indices: list[int] | None = None) -> st
 
 
 def behavior_key(cases):
-    """只比较固定池的实际状态转移与终止；忽略分数、候选来源和耗时。"""
+
     if not all(c["metrics"]["valid_execution"] for c in cases):
         return None
     def terminal_kind(reason):
@@ -425,7 +425,7 @@ def load_node(store, name, roles=ROLES, *, load_traces=False):
 
 
 def initial_programs_dir(path):
-    """搜索 run 自动取初始节点；单轮 run 或显式节点目录直接取 programs。"""
+
     root = Path(path).resolve()
     if (root / "nodes").is_dir():
         root = root / "nodes" / "000_initial"

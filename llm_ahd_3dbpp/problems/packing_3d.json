@@ -1,6 +1,6 @@
 {
   "id": "packing_3d",
-  "name": "在线三维装箱",
+  "name": "packing_3d",
   "modules": [
     {"role": "generator", "entrypoint": "generate_candidates", "arguments": ["state", "item", "config"]},
     {"role": "scorer", "entrypoint": "score_candidates", "arguments": ["state", "item", "candidates", "goal"]}

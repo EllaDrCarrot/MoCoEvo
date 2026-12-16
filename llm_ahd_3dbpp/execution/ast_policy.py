@@ -18,15 +18,7 @@ FORBIDDEN_NAMES = {"open", "eval", "exec", "compile", "__import__", "getattr", "
 
 
 def check_source(code, role):
-    """
-    静态检查，不执行 G/S，也不判断装箱效果。
-    依次检查语法；顶层仅导入/函数/文档；导入白名单、禁止反射/状态写入；
-    装饰器和默认值限制；唯一入口的名字、参数名/顺序、无默认值。
-    成功返回入口名，失败抛带阶段的 ContractError。
 
-    AST 不推导类型：unique_rotations(item.size) 语法合法，实参类型错误要运行
-    才发现。返回值由 contracts.validate_output 检查，几何由 geometry 检查。
-    """
     try:
         tree = ast.parse(code)
         compile(tree, "<policy_check>", "exec")

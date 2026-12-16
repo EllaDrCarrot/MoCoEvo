@@ -97,7 +97,7 @@ def load_program(code, role, filename="<generated_policy>"):
         exec(compiled, namespace)
     except (ImportError, NameError) as exc:
         raise ContractError(ErrorCode.IMPORT, "interface", str(exc), role) from exc
-    # 入口签名已经由 check_source 验证；这里不重复做 inspect 检查。
+
     return namespace[name]
 
 
@@ -138,10 +138,7 @@ def get_program(program_path, role):
 
 
 def run_request(request, *, check_counts=None):
-    """两种执行模式共用：还原输入 → 加载 G/S → 调用 → 检查输出与输入未变。
 
-调试时在 output = fn(*current_args) 处打断点，F11 即可进入本次冻结的源码。
-"""
     role = request["role"]
     payload = request["payload"]
     state = state_from_data(payload["state"])

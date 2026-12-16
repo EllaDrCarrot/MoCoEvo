@@ -1,8 +1,3 @@
-"""实例侧单批流程：冻结算法档案、生成、独立验证、批量交叉评价、双轨门控与归档。
-
-复用固定执行器和几何验证器。算法更新由 handoff/coevolution 在批次间
-交接；本文件不会在生成实例时修改目标求解器或评价规则。
-"""
 import json
 import random
 from collections import Counter
@@ -36,7 +31,6 @@ def parse_recipe(text):
 
 
 def trajectory_evidence(case):
-    """只反馈实测薄弱现象；低候选数和高度突变不是因果归因。"""
     rows = case["traces"]
     if not rows:
         return {"errors": case["errors"]}
@@ -47,7 +41,6 @@ def trajectory_evidence(case):
 
 
 def evaluate(candidate_store, instance, solvers, task, penalty):
-    """算法×实例矩阵的一列；记录所有对手成绩，异常不当作低分攻击成功。"""
     scores, evidence, cases = {}, {}, {}
     for name, programs in solvers.items():
         case = evaluate_pool(RunStore(candidate_store.path / "evaluations" / name), [instance], task, programs, penalty)[0]
@@ -58,7 +51,6 @@ def evaluate(candidate_store, instance, solvers, task, penalty):
 
 
 def evaluate_batch(batch_store, batch_entries, solvers, task, penalty):
-    """同一批次内多个候选实例一次性走并行 evaluate_pool，避免单实例反复冷启动。"""
     if not batch_entries:
         return []
     instances = [entry["instance"] for entry in batch_entries]
@@ -119,7 +111,6 @@ def _entry_bucket(entry):
 
 
 def update_archive(archive, candidates, capacity, bins):
-    """每个（风格簇/分布族 × 行为描述分区）保留一个高质量已通过实例，再按风格簇均衡施加总容量上限。"""
     cells = {}
     has_family = False
     for entry in archive + candidates:
@@ -154,7 +145,6 @@ def update_archive(archive, candidates, capacity, bins):
 
 
 def select_feedback_records(history, top_k=3, recent_k=2):
-    """正向槽位仅允许 status=='accepted' 的高质量样本，防止负 gap 失败样本靠 spread/novelty 霸榜。"""
     accepted = sorted(
         (h for h in history if h.get("status") == "accepted"),
         key=lambda x: x.get("quality", -1.0),
@@ -166,7 +156,6 @@ def select_feedback_records(history, top_k=3, recent_k=2):
 
 
 def select_parent(archive, rng, allowed_families=None, target_family=None):
-    """按目标分布族与质量锦标赛选父代，避免纯随机抽样在单一族类上扎堆。"""
     if not archive:
         return None
     pool = archive
@@ -209,12 +198,8 @@ def compact_history(records, target):
     return short
 
 
-def run(config_path, provider_name="fake", mode_override=None):
-    """运行一批实例搜索，返回运行目录和含逐例门控证据的摘要。
-
-    目标与全部冻结参考算法在相同输入上评价；仅将有效且具有相对差距（轨道A）
-    或对强精英具备显著可修复局部探针增益（轨道B）的实例收入开发档案。
-    """
+def run(config_path, mode_override=None):
+    provider_name = "http"
     path = Path(config_path).resolve()
     cfg = read(path)
     cfg.setdefault("problem", "packing_3d")
@@ -276,7 +261,7 @@ def run(config_path, provider_name="fake", mode_override=None):
         solvers[spec["name"]] = {role: root.text(f"algorithms/{spec['name']}/{role}.py", (path.parent / spec[role]).read_text(encoding="utf-8")) for role in problem.roles}
     root.json("algorithm_archive.json", {"status": "frozen", "target": cfg["target"], "solvers": specs,
         "scope": "frozen algorithm opponents for this instance-generation batch"})
-    provider = HttpProvider({"config_file": str((path.parent / cfg["llm_config"]).resolve())}) if provider_name == "http" and cfg["mode"] != "random" else None
+    provider = HttpProvider({"config_file": str((path.parent / cfg["llm_config"]).resolve())}) if cfg["mode"] != "random" else None
     if provider:
         root.json("provider.public.json", provider.public_config())
     rng = random.Random(cfg["seed"])
@@ -401,7 +386,6 @@ def run(config_path, provider_name="fake", mode_override=None):
             root.json("summary.json", summary)
 
         for batch in range(cfg["batches"]):
-            # 整批使用同一历史快照；正向反馈只取已通过样本，避免负 gap 样本误导。
             feedback = select_feedback_records(history, top_k=3, recent_k=2)
             if cfg.get("feedback_mode") == "repair_compact":
                 feedback = problem.compact_history(feedback, cfg["target"])

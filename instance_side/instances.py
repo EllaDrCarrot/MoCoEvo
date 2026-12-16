@@ -1,8 +1,3 @@
-"""受约束参数 -> 切分/流式实例 -> 离线布局见证；不执行 LLM 生成的 Python。
-
-支持传统整箱递归切分及主实验对齐的四大分布族（cut_1, cut_2, pct_discrete, rs）。
-实例的几何有效性与对算法的挑战性分别验证。
-"""
 import hashlib
 import json
 import math
@@ -25,7 +20,6 @@ def _item_bounds_for_family(limits, family):
 
 
 def validate_recipe(recipe, limits):
-    """分布门控由配置决定，LLM 无权修改容器、协议及评价器。"""
     if not isinstance(recipe, dict):
         raise ValueError("recipe must be an object")
     family = recipe.get("family")
@@ -49,7 +43,6 @@ def validate_recipe(recipe, limits):
 
 
 def mutate(parent, rng, limits):
-    """本地伪连接也走真实生成、验证、求解和档案更新流程。"""
     recipe = dict(parent) if parent else {}
     configured_families = limits.get("families")
     family = None
@@ -272,11 +265,6 @@ def _build_stream_witness(items, bin_size, protocol):
 
 
 def construct(recipe, limits, protocol, instance_id):
-    """把受约束参数变成确定性的在线物品序列和离线可行见证。
-
-    同一 recipe 的随机种子固定切分/采样与到达顺序。见证仅用于独立验证，
-    不提供给在线求解器；返回的描述符用于档案去重与多样性筛选。
-    """
     validate_recipe(recipe, limits)
     rng = random.Random(recipe["seed"])
     family = recipe.get("family")

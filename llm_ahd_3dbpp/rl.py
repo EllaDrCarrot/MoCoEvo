@@ -1,8 +1,4 @@
-"""离线 RL 策略评价：MC / fitted TD(lambda) 训练和 GAE，不训练 LLM 权重。
 
-回报损失沿用 PCT train_tools.py 的 return-value 平方误差目标；
-GAE/TD(lambda) 递推按 Schulman et al. 2015 定义实现。
-"""
 import numpy as np
 
 
@@ -10,18 +6,14 @@ def generalized_advantages(rewards, values, next_values, gamma, trace_lambda):
     deltas = np.asarray(rewards) + gamma*np.asarray(next_values) - np.asarray(values)
     advantages = np.zeros(len(deltas))
     carry = 0.0
-    # 输入必须是一条完整 episode，最后 next_value=0；不跨实例传播。
+
     for step in reversed(range(len(deltas))):
         carry = deltas[step] + gamma*trace_lambda*carry
         advantages[step] = carry
     return deltas, advantages
 
 def train_value(episodes, options):
-    """完整轨迹批量 fitted TD(lambda)，用岭回归优化价值平方误差。
 
-    先拟合 MC，再用旧权重构造 lambda target，固定 target 求解并阻尼更新。
-    lambda=1 回到 MC；lambda=0 使用一步 TD。所有 bootstrap 都屏蔽真实终止。
-    """
     x = np.concatenate([e["features"] for e in episodes])
     mc = np.concatenate([e["returns"] for e in episodes])
     # Each episode has equal total weight: long/easy episodes must not dominate.
@@ -47,7 +39,7 @@ def train_value(episodes, options):
             next_values[-1] = 0.0
             _, advantage = generalized_advantages(e["rewards"], values, next_values,
                                                   options["gamma"], options.get("trace_lambda", .95))
-            # 该任务未来回报范围：剩余体积收益 <=1，高度惩罚增量 >=-height_penalty。
+
             targets.extend(np.clip(values+advantage, -options["height_penalty"], 1.0))
         target = np.asarray(targets)
         fitted = fit(target)

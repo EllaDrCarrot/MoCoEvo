@@ -24,11 +24,11 @@ class OnlineEnvironment:
 
     @property
     def current_item(self):
-        # 当前协议不跳件，已放数量就是下一件的序列下标。
+
         return None if self.done else self._items[len(self._placed)]
 
     def view(self):
-        """旧快照不会随之后的 commit 改变，也不暴露未来物品。"""
+
         return StateView(self._bin_size, self._placed, len(self._placed),
                          max((p.position[2] + p.oriented_size[2] for p in self._placed), default=0))
 
@@ -36,10 +36,7 @@ class OnlineEnvironment:
         self.termination_reason = reason
 
     def commit(self, candidate):
-        """验证后放入当前物品并推进序列；position 是最终位置，不自动下落。
 
-        保留此处验证使轨迹重放能检查动作，无需信任保存的 valid 标记。
-        """
         if self.done:
             raise ContractError(ErrorCode.PROTOCOL, "geometry", "Episode already terminated")
         result = validate_candidate(self.view(), self.current_item, candidate, self._protocol)
@@ -50,7 +47,7 @@ class OnlineEnvironment:
             self.stop("all_items_placed")
 
     def progress(self):
-        """完成率按数量算，不是体积利用率；中途终止也保留已放进度。"""
+
         count, total = len(self._placed), len(self._items)
         return {"all_items_placed": count == total, "placed_count": count, "total_count": total,
                 "packing_yield": count / total if total else 1.0,

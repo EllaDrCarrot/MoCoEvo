@@ -43,18 +43,3 @@ All instances share the identical pure-geometry online protocol:
 The conversion keeps three integer dimensions per item. It drops the terminal full-bin sentinel in Cut-2 and excludes the density field from PCT-Discrete. Each instance ID ends with its zero-based source sequence index. The reported results use MoCoEvo's placement and support rules.
 
 [partition.json](splits/disjoint_800/partition.json) records the sampling seed and partition sizes. The `sources` and `exclude_fingerprint_sources` fields identify inputs used during preparation, including an earlier split excluded by fingerprint. These are provenance identifiers relative to the original data root. The upstream preparation files are not needed at runtime.
-
-## Attribution and use
-
-Please cite the corresponding upstream papers when using these data. The repository's MIT license covers the MoCoEvo code. Consult the upstream projects for their terms covering the datasets and any redistribution.
-
-## Source archive checksums
-
-SHA-256 digests of the original local downloads, before conversion:
-
-```text
-896b99c9ad90a37a7ac1ce13116639e9c5e1d08f4dd084da54b59de35c3cae75  cut_1.pt
-e86d999c72c7e6d763c61fa7643f524220f944bf7cc43c7818ac129cc6a8ea97  cut_2.pt
-57a7ed5695e819c3b09b98a53d4a1368e60f726b69802c4a5315f4d8ecf94cd2  rs.pt
-dfc28608ceedfae7b39034efdcb40fe7e2ac5e5722346b216d59f66f3115a5b0  setting123_discrete.pt
-```

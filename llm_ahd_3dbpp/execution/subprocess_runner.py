@@ -1,4 +1,4 @@
-"""One worker per episode, shared by fake and HTTP-driven experiments.
+"""Isolated subprocess worker execution per episode.
 
 The parent owns geometry and episode state; this module handles calls and timeouts.
 """
@@ -18,7 +18,6 @@ _POPEN_LOCK = Lock()
 
 
 class ProgramExecutor:
-    """call 输入当前 state/item 和角色配置，输出候选列表或分数列表及计时。"""
     def __init__(self, programs, directory, execution, max_candidates):
         self.programs = {k: Path(v).resolve() for k, v in programs.items()}
         self.directory = Path(directory)

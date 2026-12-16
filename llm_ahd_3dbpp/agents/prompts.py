@@ -14,8 +14,8 @@ from ..execution.ast_policy import ALLOWED_IMPORTS, ENTRYPOINTS
 PROMPT_DIR = Path(__file__).resolve().parents[2] / "prompts"
 TEMPLATES = Environment(
     loader=FileSystemLoader(PROMPT_DIR, encoding="utf-8"),
-    autoescape=False,  # 输出是发给 LLM 的纯文本，不是 HTML。
-    undefined=StrictUndefined,  # 模板变量拼错时直接指出，不静默变成空字符串。
+    autoescape=False,  
+    undefined=StrictUndefined,  
     trim_blocks=True,
     lstrip_blocks=True,
     keep_trailing_newline=True,
@@ -38,7 +38,6 @@ def build_prompts(role, config, peer_code=None, initial_generation=False, divers
 
 
 def build_repair_prompt(role, error):
-    """G/S 共用修复模板；只传检查错误，不传装箱实例或成绩。"""
     return TEMPLATES.get_template("repair.j2").render(
         role=role, stage=error.stage, error_code=error.code.value, error_message=error.message,
     )

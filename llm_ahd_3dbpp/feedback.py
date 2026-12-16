@@ -254,7 +254,6 @@ def _rotation_seed(base_seed: int, parent_name: str, step_count: int, role: str)
 
 
 def load_feedback(store, cases, config, options):
-    """复用同一父程序的完整证据；版本变化时从已有轨迹按需读盘重算。"""
     from .search_state import hydrate_cases_from_node_dir
     full = read_json(store.path / "feedback.json") if (store.path / "feedback.json").exists() else {}
     context = {
@@ -275,7 +274,6 @@ def load_feedback(store, cases, config, options):
 
 
 def prepare_feedback(full, parent, role, elite, events, results, config, options, replay_evidence=None):
-    """组装发送给 LLM 的紧凑匿名副本；磁盘完整证据不受字符截断或匿名化影响。"""
     cases = results[parent.name].cases
     parent_metrics = [c["metrics"] for c in cases]
     id_map = _build_anon_id_map(cases)
@@ -539,7 +537,7 @@ def controlled_feedback(feedback, options):
 
 
 def branch_memory(events, parent, role, cache, id_map=None):
-    """跨分支传递紧凑统计摘要及短代码差异（不发送逐例长数组）。"""
+
     candidates = [e for e in events if e["parent"] != parent and e["role"] == role and e["node"] in cache]
     if not candidates:
         return []

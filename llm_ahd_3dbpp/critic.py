@@ -1,9 +1,3 @@
-"""算法侧轨迹反馈：非共线纯几何 Afterstate 价值拟合、非平凡基线门控、负向败着步定位与桥接覆盖探查。
-
-在 100% 满支撑协议下剔除了恒等共线的 surface_mean 与 envelope_volume，
-改为拟合纯箱体状态（Afterstate）价值 V(s)，既避免未知后续物品噪声，又支持同一步
-不同合法候选的 1-step Afterstate Q 排序诊断。
-"""
 from collections import Counter
 from math import prod
 import random
@@ -37,7 +31,7 @@ FEEDBACK_REVISION = 6
 
 
 def select_steps(local, options):
-    """固定总步数：终止步 + 负向信用（真实决策败着）最显著的前半程与全局关键步。"""
+
     n = len(local)
     k = min(options["top_steps"], n)
     if not k:
@@ -74,7 +68,7 @@ def select_steps(local, options):
 
 
 def state_features(state):
-    """纯箱体几何状态特征（Afterstate，零共线项，不含未来物品或当前物品尺寸）。"""
+
     w, d, h = state.bin_size
     surface = np.zeros((w, d), dtype=float)
     int_grid = [[0] * d for _ in range(w)]
@@ -151,7 +145,7 @@ def potential(state, height_penalty):
 
 
 def discounted_returns(rewards, gamma):
-    """完整 episode 折扣剩余回报；终止 bootstrap=0、无跨 episode 递推。"""
+
     returns = [0.0] * (len(rewards) + 1)
     for step in reversed(range(len(rewards))):
         returns[step] = returns[step + 1] * gamma + rewards[step]
@@ -159,7 +153,7 @@ def discounted_returns(rewards, gamma):
 
 
 def probe_coverage(row, protocol, budget, example_limit, kind="supported_ems_bridge"):
-    """检测生成器是否遗漏满支撑 EMS 角点或同高度跨箱桥接落位（避免粗糙 face_points 误报）。"""
+
     state = state_from_data(row["state_before"])
     item = Item(row["item"]["item_id"], tuple(row["item"]["size"]))
     raw_keys = {(tuple(c["position"]), tuple(c["oriented_size"])) for c in row["raw_candidates"]}
@@ -220,7 +214,7 @@ def probe_coverage(row, protocol, budget, example_limit, kind="supported_ems_bri
 
 
 def cross_fit(episodes, options, artifact_dir=None):
-    """按实例组划分交叉拟合，同时计算训练折上的常数基线与非平凡剩余容量基线。"""
+
     names = list(episodes)
     group_map = options.get("case_groups", {})
     groups = list(dict.fromkeys(group_map.get(n, n) for n in names))
@@ -259,7 +253,7 @@ def cross_fit(episodes, options, artifact_dir=None):
 
 
 def value_quality(episodes, predictions, reports):
-    """OOF 诊断：必须同时优于跨步常数均值与非平凡剩余容量基线 max(0, U_bar - Phi(s_t))。"""
+
     model_errors, constant_errors, remaining_errors = [], [], []
     for name, predicted in predictions.items():
         ep = episodes[name]
@@ -296,7 +290,7 @@ def value_quality(episodes, predictions, reports):
 
 
 def build_feedback(cases, protocol, options, max_candidates, artifact_dir=None):
-    """输入同一父程序在固定开发集上的轨迹，输出非共线 Afterstate 模型、逐步信用和紧凑反馈。"""
+
     started = perf_counter()
     gamma, penalty = options["gamma"], options["height_penalty"]
     objective = objective_spec(penalty)

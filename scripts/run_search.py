@@ -17,7 +17,6 @@ from llm_ahd_3dbpp.search_strategies import STRATEGIES
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", default="configs/stage1_search.json", help="Search configuration JSON path")
-    parser.add_argument("--provider", choices=("fake", "http"), default="http", help="LLM backend ('fake' for offline smoke tests)")
     parser.add_argument("--strategy", choices=STRATEGIES, help="Override search strategy")
     parser.add_argument("--feedback", choices=VARIANTS, help="Override feedback variant")
     parser.add_argument("--initial-run", help="Warm-start from an existing run or initial programs directory")
@@ -31,7 +30,6 @@ def main() -> int:
 
     path, summary = run_search(
         args.config,
-        args.provider,
         args.initial_run,
         resume=args.resume,
         iterations=args.iterations,

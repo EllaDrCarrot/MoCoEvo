@@ -1,11 +1,3 @@
-"""PCT EMS extraction. Copyright (c) 2026 Hang Zhao, MIT.
-
-Directly extracted from pct_envs/PctDiscrete0/space.py: GENEMS, Difference,
-AddNewEMS, EliminateInscribedEMS, EMSPoint. Removed ZMAP event bookkeeping;
-added stable deduplication before containment removal and a StateView adapter.
-See third_party/PCT_LICENSE.txt and local docs/代码来源与适配_20260928.md.
-"""
-
 from collections import OrderedDict
 import threading
 

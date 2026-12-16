@@ -24,7 +24,7 @@ from .geometry import validate_candidate
 
 
 def selection_key(candidate, score, original_index):
-    """先最大分数，再依次偏好低 z、低 y、低 x、尺寸字典序、原始下标。"""
+
     x, y, z = candidate.position
     return (-score, z, y, x, candidate.oriented_size, original_index)
 
@@ -58,7 +58,7 @@ def verify_trace(instance, traces, protocol):
 
 def run_episode(instance, protocol, generator_config, goal, executor, pair_id, prefix_traces=None,
                 *, record_traces=True):
-    """逐件装箱主循环；G/S 只产生提议/分数，框架负责合法性与状态推进。"""
+
     items = [Item(x["item_id"], tuple(x["size"])) for x in instance["items"]]
     # A controlled replay fixes the observed prefix and re-executes only its suffix.
     # The prefix is checked independently before any alternative module is called.
@@ -75,7 +75,7 @@ def run_episode(instance, protocol, generator_config, goal, executor, pair_id, p
     statuses = {"syntax_policy_status": "passed", "interface_status": "passed", "execution_status": "not_run",
                 "output_schema_status": "not_run", "geometry_status": "not_run"}
     def call_policy(role, inputs):
-        """集中记录一次调用的计时；state/item/runtime 来自当前装箱步。"""
+
         times[f"{role}_calls"] += 1
         call_started = perf_counter()
         try:
@@ -86,7 +86,7 @@ def run_episode(instance, protocol, generator_config, goal, executor, pair_id, p
             runtime[f"{role}_wall_seconds"] = elapsed
         times[f"{role}_call_seconds"] += measured["call_seconds"]
         times["function_invocations"] += measured["function_invocations"]
-        # 执行器的共同 worker 已检查输出结构和输入未变，无需在主循环再检查一遍。
+
         statuses["execution_status"] = statuses["output_schema_status"] = "passed"
         return value
 
@@ -99,11 +99,10 @@ def run_episode(instance, protocol, generator_config, goal, executor, pair_id, p
         counts = {"raw": 0, "duplicates": 0, "unique": 0, "invalid": 0, "legal": 0}
         invalid_reasons = Counter()
         try:
-            # 1. G 只接收当前状态/物品，返回未保证合法的候选列表。
+
             raw = call_policy("generator", generator_config)
             counts["raw"] = len(raw)
 
-            # 2. 按 (位置, 姿态) 保留首次提议，再逐一验证几何；保留原始下标用于追溯。
             seen = {}
             for index, candidate in enumerate(raw):
                 key = (candidate.position, candidate.oriented_size)
@@ -128,10 +127,10 @@ def run_episode(instance, protocol, generator_config, goal, executor, pair_id, p
                                     "No legal candidate was proposed; global infeasibility is not proven",
                                     "generator", state.step_index)
 
-            # 3. S 只给合法候选评分，scores[i] 对应 legal[i]，分数越大越好。
+
             scores = call_policy("scorer", legal)
 
-            # 4. 框架负责处理同分并提交动作；S 本身不修改环境。
+
             chosen = min(range(len(legal)), key=lambda i: selection_key(legal[i], scores[i], indices[i]))
             selected = legal[chosen]
             env.commit(selected)
@@ -156,8 +155,8 @@ def run_episode(instance, protocol, generator_config, goal, executor, pair_id, p
             replayed = verify_trace(instance, traces, protocol)
             if replayed.view() != env.view():
                 raise ContractError(ErrorCode.PROTOCOL, "geometry", "Final placement replay mismatch")
-            # 轨迹重放验证的是状态推进；不能把 G 尚未运行到的几何阶段记为通过。
-            if not traces:  # 空实例无需放置，几何条件自然成立。
+
+            if not traces:  
                 statuses["geometry_status"] = "passed"
         except ContractError as exc:
             errors.append(exc.record)
@@ -202,7 +201,7 @@ def _resolve_eval_workers(config, count, max_workers=None):
 
 def _evaluate_split_with_traces(store, split, instance, config, programs, pair_id, prefix_traces=None,
                                 *, executor=None, record_traces=True, write_artifacts=True):
-    """只评一个 split：配置 → 执行器 → 装箱循环 → 保存结果/轨迹/日志。"""
+
     protocol, generator, goal, execution = settings(config)
     owns_executor = executor is None
     if owns_executor:
@@ -227,7 +226,7 @@ def _evaluate_split_with_traces(store, split, instance, config, programs, pair_i
 
 
 def evaluate_split(store, split, instance, config, programs, pair_id, prefix_traces=None):
-    """只评一个 split：配置 → 执行器 → 装箱循环 → 保存结果/轨迹/日志。"""
+
     return _evaluate_split_with_traces(store, split, instance, config, programs, pair_id, prefix_traces)[0]
 
 
@@ -309,7 +308,7 @@ def _build_case_dict(case_id, instance, result, trace_rows, height_penalty):
     valid = valid and result.evaluation.geometry_status == "passed"
     utilization = result.packing_progress["placed_volume"] / prod(instance["bin_size"])
     height = max((p.position[2] + p.oriented_size[2] for p in result.placements), default=0) / instance["bin_size"][2]
-    # 独立开发适应度：正常的无候选终止也可比较；运行异常没有可接受的 fitness。
+
     metrics = {
         "instance_id": instance["instance_id"],
         "valid_execution": valid,

@@ -22,8 +22,6 @@ def read_json(path):
 def load_config(path):
     path = Path(path).resolve()
     raw = read_json(path)
-    # 配置文件只需写旋转/支撑设置，固定协议字段由默认值补入有效配置。
-    # 旧配置如显式写了固定规则，仍检查其值，避免误以为实现了其他规则。
     protocol = ProtocolConfig(**raw.get("protocol", {}))
     defaults = ProtocolConfig()
     for field in ("protocol_version", "coordinate_tolerance", "termination", "deduplication", "tie_break"):

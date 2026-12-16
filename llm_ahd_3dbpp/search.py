@@ -1,17 +1,10 @@
-"""算法侧入口：组合级程序树搜索、轨迹反馈、固定开发池评价与精英导出。
 
-预算单位是模块扩展尝试；协作扩展会产生草案、同伴审查与修订等多次 LLM 调用。
-重复和生成失败也消耗预算。有效节点保留在树中，
-固定池行为重复节点不再扩展；精英按全池执行有效且平均目标最高导出。
-实例侧通过批次交接提供挑战实例；本模块不执行在线动作级搜索。
-"""
 import math
 from pathlib import Path
 import shutil
 from time import perf_counter
 
 from .agents.http_provider import HttpProvider
-from .agents.provider import FakeProvider
 from .artifacts import RunStore, utc_now
 from .bilevel_cmaes import coadapt_partner_bilevel
 from .domain import ContractError, ErrorCode, to_data
@@ -69,7 +62,7 @@ def _infer_counterexample_role(parent_cases, challenge_evidence, parent_programs
 
 
 def print_objectives(label, metrics):
-    """每次组合评测完成立即输出；失败不以部分有效实例的均值冒充整池成绩。"""
+
     values = [c["objective"] for c in metrics]
     mean = f"{sum(values)/len(values):.6f}" if values and all(v is not None for v in values) else "N/A"
     print(f"[objective] {label}: mean={mean}", flush=True)
@@ -423,9 +416,10 @@ def review_decision(settings, index, total, seed, draft_cases, parent_cases, rep
     return False, "no_trigger"
 
 
-def run_search(config_path, provider_name="fake", initial_run=None, *,
+def run_search(config_path, initial_run=None, *,
                resume=None, iterations=None, provider=None, seed_policy=None, strategy=None, feedback_variant=None,
                max_llm_responses=None, max_evaluated_episodes=None, max_total_tokens=None):
+    provider_name = "http"
     # 1. Create or restore the experiment and its fixed development pool.
     started = perf_counter()
     if seed_policy and (initial_run or resume):
@@ -512,7 +506,7 @@ def run_search(config_path, provider_name="fake", initial_run=None, *,
           f"search_seed={options['search']['seed']}", flush=True)
     try:
         if provider is None:
-            provider = FakeProvider() if provider_name == "fake" else HttpProvider(config["provider"])
+            provider = HttpProvider(config["provider"])
         if isinstance(provider, HttpProvider):
             summary["provider_config"] = provider.public_config()
         # 2. Initialize and evaluate the root.

@@ -1,4 +1,4 @@
-"""Proposal-only primitives; see local docs/代码来源与适配_20260928.md."""
+
 
 from ..geometry import enumerate_unique_rotations
 

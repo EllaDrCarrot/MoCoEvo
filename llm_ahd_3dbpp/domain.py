@@ -1,10 +1,3 @@
-"""
-G/S 的数据字典：定义输入、输出、配置和记录，不执行装箱。
-
-坐标/尺寸均为整数网格单位，三元组顺序为 x（宽）、y（深）、z（高）。
-position 是左后下角；oriented_size 是旋转后尺寸，不是右前上角坐标。
-frozen 禁止修改字段，tuple 防止策略修改已放物品列表。
-"""
 
 from dataclasses import asdict, dataclass, is_dataclass
 from enum import StrEnum
@@ -19,18 +12,12 @@ Vec3 = tuple[int, int, int]
 
 @dataclass(frozen=True)
 class Item:
-    """
-    当前到达物品；G/S 看不到未来序列。
-    """
-    item_id: int  # 实例内唯一编号，与优先级无关
-    size: Vec3  # 原始 (w,d,h)，旋转只交换这三个值
+    item_id: int  
+    size: Vec3  
 
 
 @dataclass(frozen=True)
 class PlacedItem:
-    """
-    已经提交到环境的物品：编号、下角坐标、实际放置尺寸。
-    """
     item_id: int
     position: Vec3
     oriented_size: Vec3
@@ -38,9 +25,7 @@ class PlacedItem:
 
 @dataclass(frozen=True)
 class PlacementCandidate:
-    """
-    G 提议的位置和姿态，尚未保证合法；source 只记录来源，不参与选择。
-    """
+
     position: Vec3
     oriented_size: Vec3
     source: str = "generated"
@@ -48,38 +33,29 @@ class PlacementCandidate:
 
 @dataclass(frozen=True)
 class StateView:
-    """
-    只读快照，不包含环境对象、未来序列或总物品数。
-    """
-    bin_size: Vec3  # 容器 (W,D,H)
-    placed_items: tuple[PlacedItem, ...]  # 按放入顺序记录
-    step_index: int  # 从 0 开始；当前协议下也等于已放数量
-    current_height: int  # 已放物品最高顶面 max(z+h)，空容器为 0
+
+    bin_size: Vec3  #  (W,D,H)
+    placed_items: tuple[PlacedItem, ...]  
+    step_index: int  
+    current_height: int  
 
 
 @dataclass(frozen=True)
 class ProtocolConfig:
-    """
-    物理规则；用户通常只改旋转开关和支撑比例。
-    其余固定规则保留用于运行记录和旧实验重放，不代表实现了多种可选算法。
-    整数坐标精确比较，只有支撑面积比例的浮点比较需要容差。
-    """
-    protocol_version: str = PROTOCOL_VERSION  # 问题语义版本，不是 JSON 格式版本
-    allow_rotations: bool = True  # 至多 6 种轴对齐旋转；False 时只用原姿态
-    min_support_ratio: float = 1.0  # 底面被同高度顶面支撑的最小比例
-    support_tolerance: float = 1e-12  # 比较比例与阈值时的数值容差
-    coordinate_tolerance: int = 0  # 整数坐标不使用近似相等
-    termination: str = "stop_on_no_legal_candidate"  # 当前物品无合法提议即停止
-    deduplication: str = "position_size_keep_first"  # 相同位置和姿态只留首次提议
-    tie_break: str = "z_y_x_size_original_index"  # 同分按该顺序升序选择
+
+    protocol_version: str = PROTOCOL_VERSION 
+    allow_rotations: bool = True  
+    min_support_ratio: float = 1.0  
+    support_tolerance: float = 1e-12  
+    coordinate_tolerance: int = 0  
+    termination: str = "stop_on_no_legal_candidate" 
+    deduplication: str = "position_size_keep_first"  
+    tie_break: str = "z_y_x_size_original_index"  
 
 
 @dataclass(frozen=True)
 class GeneratorConfig:
-    """
-    给 G 的配置：原始候选数量上限（含重复/非法项）、旋转开关、可用原语。
-    allow_rotations 从 ProtocolConfig 派生，避免两处旋转设置不一致。
-    """
+
     max_candidates: int = 256
     allow_rotations: bool = True
     allowed_primitives: tuple[str, ...] = ("face_points", "unique_rotations")
@@ -87,14 +63,7 @@ class GeneratorConfig:
 
 @dataclass(frozen=True)
 class GoalConfig:
-    """
-    给 S 的目标偏好。基线分数是以下加权代价的负数：
-    height_weight × 放后整体高度/H
-    floor_weight × 候选底面 z/H
-    compact_weight × 放后包络体积/容器体积。
-    name 当前只支持 low_compact。
-    LLM 可设计不同评分，但必须理解每一项目标的物理含义。
-    """
+ 
     name: str = "low_compact"
     height_weight: float = 1.0
     floor_weight: float = 1.0
@@ -102,14 +71,12 @@ class GoalConfig:
 
 @dataclass(frozen=True)
 class ExecutionConfig:
-    """
-    生成代码的执行设置，与 INI 中的 LLM 网络超时无关。
-    """
-    timeout_seconds: float = 5.0  # worker 每次调用的墙钟上限
-    max_log_bytes: int = 65536  # stdout、stderr 各自的字节上限
-    max_result_bytes: int = 1048576  # 单次结果 JSON 字节上限
-    check_determinism: bool = True  # 同输入调用两遍比较；关闭仅用于诊断
-    mode: str = "worker"  # 唯一执行方式：每实例复用 worker
+
+    timeout_seconds: float = 5.0  
+    max_log_bytes: int = 65536  #
+    max_result_bytes: int = 1048576  
+    check_determinism: bool = True  
+    mode: str = "worker"  
 
     def __post_init__(self):
         # Historical names are aliases only; the per-call process implementation is removed.
@@ -143,12 +110,7 @@ class ErrorCode(StrEnum):
 
 @dataclass(frozen=True)
 class ErrorRecord:
-    """
-    code=类别，stage=出错阶段，message=详情。
 
-    module_role 为 generator/scorer，框架级错误可为空；step_index 为物品序号，
-    生成阶段还没开始装箱，因此没有步号。
-    """
     code: ErrorCode
     stage: str
     message: str
@@ -164,9 +126,7 @@ class ContractError(Exception):
 
 @dataclass(frozen=True)
 class ValidationResult:
-    """
-    单候选几何结果；reason 是首个失败规则，算到支撑阶段才有 support_ratio。
-    """
+
     valid: bool
     reason: str | None = None
     support_ratio: float | None = None
@@ -174,15 +134,7 @@ class ValidationResult:
 
 @dataclass(frozen=True)
 class StepTrace:
-    """一件物品的轨迹。
 
-    item/state_before/state_after：当前物品及状态变化；raw/unique/legal_candidates：
-    G 原始输出、按位置姿态去重、几何筛选后的三个列表。validations 按原始下标
-    记录重复来源或几何结果；scores 与 legal_candidates 一一对应；original_indices
-    把合法候选映射回原始输出。selected 是最终动作，未放置时为 None。
-    tie_break 为同分规则；candidate_counts/invalid_reasons 为数量统计；runtime
-    为 G/S 耗时；termination_reason/error 仅在终止/出错时有值。
-    """
     step_index: int
     item: dict
     state_before: dict
@@ -205,12 +157,7 @@ class StepTrace:
 
 @dataclass(frozen=True)
 class ProgramEvaluation:
-    """program_id 为源码或程序对的 SHA-256；module_role 标识单模块或程序对。
 
-    各 *_status 区分未运行/通过/失败：响应解析→静态检查→接口→执行→输出结构→
-    几何→episode。quality_metrics 只给完整且验证通过的程序对；runtime_metrics
-    记录耗时和计数，error_records 汇集错误。schema_version 是记录格式版本。
-    """
     program_id: str | None
     module_role: str
     response_parse_status: str = "not_run"
@@ -228,10 +175,7 @@ class ProgramEvaluation:
 
 @dataclass(frozen=True)
 class EpisodeResult:
-    """一个实例的一次结果：编号/split、评测、进度、已放序列、终止原因。
 
-    packing_progress 中途失败也保留；placements 保存已放物品；schema_version 为记录版本。
-    """
     instance_id: str
     split: str
     evaluation: ProgramEvaluation

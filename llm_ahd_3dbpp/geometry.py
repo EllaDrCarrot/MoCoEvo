@@ -9,12 +9,12 @@ from .domain import ErrorCode, Item, PlacementCandidate, ValidationResult, integ
 
 
 def enumerate_unique_rotations(item: Item):
-    """排列尺寸得到至多 6 种姿态；(2,2,1) 去重后只有 3 种。"""
+
     return tuple(sorted(set(permutations(item.size))))
 
 
 def is_within_bounds(candidate, bin_size):
-    """每轴满足：下角 >= 0，上角 = 下角 + 尺寸 <= 容器尺寸。"""
+
     px, py, pz = candidate.position
     sx, sy, sz = candidate.oriented_size
     bx, by, bz = bin_size
@@ -22,7 +22,7 @@ def is_within_bounds(candidate, bin_size):
 
 
 def overlaps(a, b):
-    """三轴开区间都有交集才重叠；[0,2] 与 [2,4] 仅贴面，不算重叠。"""
+
     ax, ay, az = a.position
     aw, ad, ah = a.oriented_size
     bx, by, bz = b.position
@@ -50,11 +50,7 @@ def rectangle_union_area(rectangles):
 
 
 def support_ratio(candidate, placed_items):
-    """底面支撑率 = 同高度接触矩形并集面积 / 底面积，地面直接为 1。
 
-下方物品顶面必须恰好等于当前底面 z。这里不计算重心、载荷和力矩，
-与 PCT 的物理稳定性计算不是同一模型。
-"""
     x, y, z = candidate.position
     w, d, _ = candidate.oriented_size
     if z == 0:
@@ -68,16 +64,7 @@ def support_ratio(candidate, placed_items):
     return rectangle_union_area(contacts) / (w * d)
 
 def validate_candidate(state, item, candidate, protocol):
-    """按顺序检查五项，返回第一个失败原因：
 
-    1. 结构：整数位置、正整数尺寸、字符串来源；
-    2. 姿态：允许的尺寸排列；
-    3. 边界：整个箱体位于容器内；
-    4. 重叠：不与已放物品内部相交；
-    5. 支撑：底面支撑比例达到阈值。
-
-    这里只判断提议，不搜索替代位置；提议全失败不能证明全局无解。
-    """
     if (not isinstance(candidate, PlacementCandidate)
             or not integer_vector(candidate.position)
             or not integer_vector(candidate.oriented_size, positive=True)
