@@ -1,7 +1,7 @@
 [project]
 name = "mocoevo"
 version = "1.0.0"
-description = "MoCoEvo: LLM-Guided Modular Heuristic Coevolution for Local Online 3D Packing Assistance"
+description = "MoCoEvo: LLM-Guided Modular Heuristic Coevolution for On-Device Online 3D Packing Assistance"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

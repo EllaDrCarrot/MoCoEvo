@@ -1,4 +1,4 @@
-# MoCoEvo: LLM-Guided Modular Heuristic Coevolution for Local Online 3D Packing Assistance
+# MoCoEvo: LLM-Guided Modular Heuristic Coevolution for On-Device Online 3D Packing Assistance
 
 Official implementation of **MoCoEvo**, a two-stage offline framework that uses a large language model (LLM) to coevolve a coupled **candidate generator (`G`)** and **candidate scorer (`S`)** as compact, deterministic Python programs for local online 3D bin packing (3D-BPP) without runtime LLM calls.
 
@@ -66,9 +66,20 @@ cp configs/llm.example.ini configs/llm.local.ini
 
 ## Quickstart
 
+Run the commands from the repository root. See the [benchmark guide](data/README.md) for dataset sources, fixed splits, and checksums.
+
 ### 1. Zero-API-Key Frozen Policy Reproduction
 
-Evaluate the exported frozen MoCoEvo champions directly on the held-out 560-instance `Disjoint-800` validation set with **zero LLM calls**:
+These two examples reproduce individual seed-2028 policies (Table IV). Reproducing the three-seed aggregates in Table I requires additional runs or frozen policies.
+
+Both commands use the same 560 held-out cases with **zero LLM calls**. The evaluator prints the run directory and saves per-case results in `summary.json`.
+
+| Frozen policy | Seed | Expected Mean U | Expected CVaR (10%) |
+| --- | ---: | ---: | ---: |
+| `mocoevo_gpt` | 2028 | 0.80460 | 0.59964 |
+| `mocoevo_ds_s12` | 2028 | 0.76256 | 0.54016 |
+
+The repository contains these two final MoCoEvo policies and a DeepSeek Stage-1 policy. It does not include every search checkpoint, Qwen policy, or the device measurements needed to reproduce all tables.
 
 ```bash
 # GPT-6.2-Sol seed-2028 frozen champion (expected Mean U: 0.80460)
@@ -82,12 +93,18 @@ python scripts/evaluate_frozen.py \
   --manifest data/splits/disjoint_800/validation/manifest.json
 ```
 
-### 2. Zero-API-Key End-to-End Smoke Test
+### 2. Zero-API-Key Stage-1 Smoke Test
 
-Verify the full Stage-1 search loop (AST validation, critic, counterfactual replay, F-Race, inner CMA-ES, retention gate) offline using the built-in `--provider fake` mock backend:
+Exercise two Stage-1 iterations offline using the built-in `--provider fake` mock backend:
 
 ```bash
 python scripts/run_search.py --config configs/stage1_smoke.json --provider fake
+```
+
+Run the offline Stage-2 bundle tests with synthetic archive entries:
+
+```bash
+python -m unittest discover -s tests -v
 ```
 
 ### 3. Launch the Offline 3D Consumer Terminal Prototype
@@ -116,7 +133,7 @@ This writes checkpoints, archive snapshots, and the retention-gated elite under 
 
 ### Stage 2: Verified Counterexample Refinement (VCR)
 
-1. Update `target` and `solvers[0]` in `configs/stage2_vcr.example.json` to point to your Stage-1 elite `generator.py` and `scorer.py`, then synthesize and verify adversarial counterexamples (typically 2 batches with different seeds):
+1. Set `solvers[0].generator` and `solvers[0].scorer` in `configs/stage2_vcr.example.json` to the elite program files from the Stage-1 run you plan to refine. Paths are relative to the configuration file. Keep `target` equal to `solvers[0].name`. To generate two batches, run this command twice with different top-level `seed` values. Record each output directory.
 
 ```bash
 python scripts/run_adversarial.py --config configs/stage2_vcr.example.json --provider http
@@ -132,6 +149,10 @@ python scripts/build_stage2_refinement.py \
   --iterations 30 \
   --seed 2026
 ```
+
+The builder starts all three arms from the Stage-1 elite alone by default. To include additional program pairs, pass their exact node names with `--archive-nodes`. Missing nodes raise an error. Identical program pairs are copied once. The output `a5_ablation_manifest.json` records the actual initialization order, search seed, selected examples, and verification reports. To reproduce an earlier multi-node initialization, specify those nodes explicitly.
+
+Only accepted counterexamples with a successful `multi_suffix_verify` report (`valid` and `robust_blunder` both true) and at least two valid paired continuations qualify. Regenerate or reverify older batches that lack these records. The builder uses the same number of extra examples in each arm and stops if no examples qualify. The `--seed` option controls refinement search. The shared base and stratified control use fixed sampling seeds 2026 and 2027.
 
 3. Run Stage-2 module-routed refinement (`S2-M4` arm):
 
@@ -154,18 +175,18 @@ python scripts/evaluate_frozen.py \
 
 ## Summary Results on Disjoint-800 (560 Held-Out Test Instances)
 
-All MoCoEvo numbers report matched three-seed means (seeds 2026–2028) under the strict `10×10×10` / `100%` bottom-support / 6-rotation online protocol:
+The two MoCoEvo rows below report matched three-seed means (seeds 2026–2028) under the strict `10×10×10` / `100%` bottom-support / 6-rotation online protocol:
 
 | Method | DeepSeek-4.1-flash (Mean / CVaR$_{10\%}$) | GPT-6.2-Sol (Mean / CVaR$_{10\%}$) | Qwen4-Max (Mean / CVaR$_{10\%}$) |
 | :--- | :---: | :---: | :---: |
 | Best Classical OR (Heightmap-Contact) | 67.71% / 40.33% | 67.71% / 40.33% | 67.71% / 40.33% |
 | Best Single-Module Baseline (EoH / MEoH) | 72.75% / 52.10% | 74.93% / 55.24% | 71.25% / 46.34% |
 | Modular Baseline (E2OC) | 68.49% / 44.11% | 71.79% / 50.20% | 69.83% / 44.37% |
-| **MoCoEvo Stage 1** | 73.44% / 51.06% | 78.34% / 60.36% | 71.75% / 46.63% |
+| **MoCoEvo Stage 1** | 73.43% / 51.06% | 78.34% / 60.36% | 71.75% / 46.63% |
 | **MoCoEvo Stage 1 + 2 (VCR)** | **74.32% / 52.75%** | **78.50% / 60.65%** | **73.81% / 49.82%** |
 
 ---
 
 ## License
 
-Released under the [MIT License](LICENSE).
+The MoCoEvo code is released under the [MIT License](LICENSE). See [data sources and attribution](data/README.md) for the benchmark.

@@ -4,10 +4,10 @@
   "split": "dev",
   "purpose": "development",
   "sources": [
-    "D:\\bin_packing\\mythesiscode\\data\\derived\\online3d-public-v2\\cut_1\\manifest.json",
-    "D:\\bin_packing\\mythesiscode\\data\\derived\\online3d-public-v2\\cut_2\\manifest.json",
-    "D:\\bin_packing\\mythesiscode\\data\\derived\\online3d-public-v2\\pct_discrete\\manifest.json",
-    "D:\\bin_packing\\mythesiscode\\data\\derived\\online3d-public-v2\\rs\\manifest.json"
+    "derived/online3d-public-v2/cut_1/manifest.json",
+    "derived/online3d-public-v2/cut_2/manifest.json",
+    "derived/online3d-public-v2/pct_discrete/manifest.json",
+    "derived/online3d-public-v2/rs/manifest.json"
   ],
   "selection": "stratified ratio partition (dev_ratio=0.3000; seed=20261202)",
   "ratio": 0.3,

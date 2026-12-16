@@ -3,16 +3,16 @@
   "dataset_version": "public800-clean-v2-disjoint",
   "seed": 20261202,
   "sources": [
-    "D:\\bin_packing\\mythesiscode\\data\\derived\\online3d-public-v2\\cut_1\\manifest.json",
-    "D:\\bin_packing\\mythesiscode\\data\\derived\\online3d-public-v2\\cut_2\\manifest.json",
-    "D:\\bin_packing\\mythesiscode\\data\\derived\\online3d-public-v2\\pct_discrete\\manifest.json",
-    "D:\\bin_packing\\mythesiscode\\data\\derived\\online3d-public-v2\\rs\\manifest.json"
+    "derived/online3d-public-v2/cut_1/manifest.json",
+    "derived/online3d-public-v2/cut_2/manifest.json",
+    "derived/online3d-public-v2/pct_discrete/manifest.json",
+    "derived/online3d-public-v2/rs/manifest.json"
   ],
   "source_total_available": 9300,
   "deduped_within_source": 0,
   "excluded_external_fingerprints": 800,
   "exclude_fingerprint_sources": [
-    "D:\\bin_packing\\mythesiscode\\data\\splits\\public800_random_240_560_20261121"
+    "splits/public800_random_240_560_20261121"
   ],
   "selected_total": 800,
   "per_stratum_limit": 200,
